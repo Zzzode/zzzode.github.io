@@ -27,7 +27,7 @@ const groups = [{ pending: false, items: daily.items }, { pending: true, items: 
     </figure>
   </div>
 </Section>
-<Section canvas id="daily-stories">
+<Section canvas id="daily-stories" class="origin-top">
   <SectionHead index="02" kicker={t(lang, 'daily.eyebrow')} toc={t(lang, 'daily.items')} title={t(lang, 'daily.items')} />
   {groups.map((group) => group.items.length > 0 && <>
     {group.pending && <div class="mb-5 mt-10"><h3 class="text-[22px] font-semibold text-ink">{t(lang, 'daily.pending.title')}</h3><p class="mt-3 text-[14px] leading-relaxed text-muted">{t(lang, 'daily.pending.note')}</p></div>}
