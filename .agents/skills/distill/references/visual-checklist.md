@@ -4,6 +4,7 @@ Run `npm run check`, `npm run build`, then `npm run preview` and screenshot at *
 
 ## Depth doctrine (fails the whole piece if missing)
 
+- [ ] **场景代入与哲学差异**: opens as a scenario-driven, general-audience technical blog so a newcomer steps into concrete user situations to encounter problems firsthand, see naive alternatives fail, weigh pros/cons, and immediately grasp the project's design philosophy and peer differences; implementation mechanics act strictly as secondary proof, never abstract lecturing or an opening code catalog.
 - [ ] **前因**: an opening section establishes why this happened now, the prior work/lineage, with inline links to external primary references.
 - [ ] **讲解**: every core mechanism gets a plain-language walkthrough; jargon defined on first use; each number carries its caliber (who/when/population/n) and the point it makes.
 - [ ] **后果**: aftermath — what shipped, what changed, what it means; plus explicit limits/caliber where appropriate.
