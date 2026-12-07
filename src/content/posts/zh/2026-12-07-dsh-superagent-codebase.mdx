@@ -1,0 +1,483 @@
+---
+title: "把常驻编程 Agent 放进真实工作日：dsh-superagent 的设计哲学与优缺点"
+date: 2026-12-07
+excerpt: "不再干讲抽象架构原则。把你放进一个接入 GitHub 和飞书的真实工作日现场，顺着五个连续场景看普通多 Agent 系统怎么出错、dsh-superagent 如何化解，以及这套取舍自带哪些代价与边界。"
+tags: ["DeepSeek", "AI Agent", "Harness", "设计哲学", "场景拆解"]
+kind: "distilled"
+sources:
+  - title: "DeepSeek · dsh-superagent-prototype README (8c32a9dc)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md"
+  - title: "DeepSeek · 007 Architecture and source map"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md"
+  - title: "DeepSeek · 008 Cookbook: adding a Source"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/008-cookbook.md"
+  - title: "DeepSeek · cordis.patch.yml bundle manifest"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/cordis.patch.yml"
+  - title: "DeepSeek · Core Engine (src/core/engine.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/engine.ts"
+  - title: "DeepSeek · Ticket lifecycle (src/core/tickets.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/tickets.ts"
+  - title: "DeepSeek · Thread evaluation (src/core/evals.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/evals.ts"
+  - title: "DeepSeek · Derived Ticket stages (src/core/stage.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/stage.ts"
+  - title: "DeepSeek · Policy & Mandate revalidation (src/policy.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/policy.ts"
+  - title: "DeepSeek · SQLite Store (src/app/store.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/store.ts"
+  - title: "DeepSeek · Schema 11 migration (src/app/migration.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/migration.ts"
+  - title: "DeepSeek · Durable Effects queue (src/app/effects.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/effects.ts"
+  - title: "DeepSeek · Outbox receipts (src/app/outbox.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/outbox.ts"
+  - title: "DeepSeek · DSH Sessions & guards (src/app/sessions.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/sessions.ts"
+  - title: "DeepSeek · Versioned Prompts (src/app/prompts.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/prompts.ts"
+  - title: "DeepSeek · Read resources & ACL (src/app/resources.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/resources.ts"
+  - title: "DeepSeek · DshExecutor & WorkerSlots (src/executor/dsh.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/executor/dsh.ts"
+  - title: "DeepSeek · Background jobs & subagents (src/executor/background.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/executor/background.ts"
+  - title: "DeepSeek · GitHub Source loops (src/sources/github.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/sources/github.ts"
+  - title: "DeepSeek · Feishu Source loops (src/sources/feishu-loops.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/sources/feishu-loops.ts"
+  - title: "DeepSeek · Loopback management HTTP (src/app/http.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/http.ts"
+  - title: "DeepSeek · Settings origin guards (src/app/settings.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/settings.ts"
+  - title: "DeepSeek · Model surface contract tests (tests/model-surface.spec.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/tests/model-surface.spec.ts"
+  - title: "DeepSeek · Runtime concurrency tests (tests/runtime-concurrency.spec.ts)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/tests/runtime-concurrency.spec.ts"
+  - title: "DeepSeek · Service control script (scripts/dsh-superagent)"
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/scripts/dsh-superagent"
+  - title: "DeepSeek Harness · Official overview"
+    url: "https://www.deepseek.com/en/harness/"
+  - title: "Alistair Cockburn · Hexagonal Architecture"
+    url: "https://alistair.cockburn.us/hexagonal-architecture/"
+  - title: "Microservices.io · Transactional Outbox pattern"
+    url: "https://microservices.io/patterns/data/transactional-outbox.html"
+  - title: "Node.js · SQLite built-in module (node:sqlite)"
+    url: "https://nodejs.org/api/sqlite.html"
+  - title: "SQLite · Generated Columns"
+    url: "https://www.sqlite.org/gencol.html"
+---
+
+import {
+  ArticleCanvas,
+  CoverBanner,
+  Section,
+  SectionHead,
+  Prose,
+  StatGrid,
+  Stat,
+  MechanismSequence,
+  DualCompare,
+  BlockTitle,
+  CompareTable,
+  CardGrid,
+  InfoCard,
+  Steps,
+  Summary,
+} from '@/components/article';
+import CoverGraph from '@/assets/dsh-superagent-codebase/cover.svg';
+import CoreDagGraph from '@/assets/dsh-superagent-codebase/core-dag.svg';
+import StageDerivationGraph from '@/assets/dsh-superagent-codebase/stage-derivation.svg';
+import EvalLifecycleGraph from '@/assets/dsh-superagent-codebase/eval-lifecycle.svg';
+import PolicyRevalidationGraph from '@/assets/dsh-superagent-codebase/policy-revalidation.svg';
+import TxOutboxGraph from '@/assets/dsh-superagent-codebase/tx-outbox.svg';
+import SessionDeliveryBgGraph from '@/assets/dsh-superagent-codebase/session-delivery-bg.svg';
+import ResourceAclGraph from '@/assets/dsh-superagent-codebase/resource-acl.svg';
+import PromptAssemblyGraph from '@/assets/dsh-superagent-codebase/prompt-assembly.svg';
+import SecurityVsContractsGraph from '@/assets/dsh-superagent-codebase/security-vs-contracts.svg';
+
+<CoverBanner
+  kicker="场景研读与设计哲学 · DEEPSEEK-AI/DSH-SUPERAGENT-PROTOTYPE · 8C32A9DC"
+  title="把常驻编程 Agent 放进真实工作日：dsh-superagent 的设计哲学与优缺点"
+  lead="想看懂一个 Agent 架构好不好，干讲分层图往往隔靴搔痒。今天假设你刚把 dsh-superagent 接到公司的飞书项目群和 GitHub 仓库：我们顺着一下午的五个突发状况亲手跑一遍，看常见方案在哪一秒添乱、它怎样化解，又留下了什么新代价。"
+  pills={[{ label: "场景代入" }, { label: "设计哲学与优缺点" }, { label: "5 个现场 · 10 张机制图" }]}
+>
+  <CoverGraph slot="visual" class="block h-auto w-full" role="img" aria-label="与常见 Agent 框架的 4 处核心分歧：确定性单线程内核对比并发改状态，单文件 SQLite 发件箱对比事务直发，日志回溯已读与尾部规则对比改写前缀，硬编码鉴权与 65 个测试对比口头提示词约束" />
+</CoverBanner>
+
+<ArticleCanvas>
+<Section canvas id="scene-noisy-thread">
+<SectionHead index="01" kicker="噪音群聊" title="下午两点，飞书群里七嘴八舌：为什么普通 Agent 一接进来就添乱" lead="从一串 5 分钟内连续跳出三条反悔消息的排障群聊开始，感受“限流合批”与“代码硬锁授权”解决的痛点。" />
+<Prose tile>
+
+之前在姊妹篇 [《DeepSeek Super-agent：从管理会话到管理工作》](/posts/2026-10-31-deepseek-super-agent/) 里，我们讲过 DeepSeek 基于 [DeepSeek Harness（DSH）](https://www.deepseek.com/en/harness/) 提出的交互转变：把人的工作重心从“盯十几个终端窗口”收回到“按工单拍板”。这一篇不再重复概念，也不直接端出代码目录，而是结合公开原型 [`deepseek-ai/dsh-superagent-prototype`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md) 提交 [`8c32a9dc`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md)（216 个文件、37,068 行）的真实机制，按一条推演性的工作日时间线走完五个现场（时间点与案例为情景假设，代码路径、数字和规则均逐项对照源码核实）。
+
+场景从下午 14:00 开始。你刚把项目群和 GitHub 仓库接上常驻 Agent，并在设置里特意把自动执行关掉，改成“只许评估提醒、必须先问过我再动手”。14:01，后端同事在飞书话题里丢了一句：“线上接口又超时了，怀疑是 Redis 连接池太小”；14:02，另一位同事赶紧接话：“先别动，我刚看到报错在重试缓存键拼错了，等等我拉日志”；14:04，日志贴出来确认了：“确实是 `retry_key` 多了个前缀，谁来修一下提个 PR？”
+
+如果你接的是常见的 Webhook 加大模型提示词框架，这一串消息通常会按下面三种方式添乱：两条怀疑和反悔之间只隔了一分钟，系统同时起跑了三次评估甚至开了三个改代码分支；或者第一条消息还没等来“先别动”，模型已经按猜测改完 Redis 配置；更麻烦的是你在系统提示里明明写着“严禁未经允许擅自改代码”，但上下文一长，模型看到群里有人说“谁来修一下”，一时积极就直接开工了。
+
+把同样的群聊交给 [`dsh-superagent`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/evals.ts)，你会体验到一套完全不一样的克制逻辑。14:01 消息进来时，系统先为这条飞书讨论串起唯一一个在途评估（`Eval`），并锁定规则：同一讨论串同一时刻最多只能存在一个在途评估。因此 14:02 的“先别动”和 14:04 的“确定是 `retry_key`”全被按进 `thread.pending` 队列暂存。哪怕主会话正忙着回复你别的事、消息排队等了一分钟，评估超时倒计时也不会瞎扣：定时器只在候选卡真正送进主会话（`candidateDelivered`）那一刻才从默认的 120 秒（可调 30 到 600 秒）起表。
+
+等上一轮一结束，[`src/core/evals.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/evals.ts) 把 14:02 和 14:04 打包成同一批送进去重评，取批里权限最强、最新的结论主导判断（14:01 那条过时猜测只作上下文背景），彻底避免按过时猜测白跑代码。
+
+更硬的护栏挡在后面：就算大模型看着群聊气氛一时热血，输出了“意图明确、建议直接修掉 `retry_key`”的评估结论，[`src/policy.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/policy.ts) 的 `assessmentOutcome()` 会在出口直接用代码拦截：先检查模型是不是把当前所有启用规则 1 对 1 评估完、再核对改动方向是否已无歧义；发现你开的是“先问我”而非 `auto` 模式，代码直接把结论改写成附带 `would_accept` 记录的等待态。万一消息卡在路上半分钟、进内核时你又改了设置，内核入口 [`Evals.decide()`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/evals.ts) 还会按 `'mandate-v3'` 版本号调用 `admitsInferred()` 再核对一遍。
+
+</Prose>
+<CardGrid cols={2}>
+  <InfoCard label="现场一 · 优势" title="不抢跑、不漏上下文，授权从模型嘴里拿回代码手">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      热门讨论串再吵也只合批评一次，候选卡没真正投送到主会话绝不乱算超时；不越权不靠提示词自觉，全靠出口与入口两段硬代码裁定。
+    </p>
+  </InfoCard>
+  <InfoCard label="现场一 · 代价" title="响应刻意慢半拍，首次上线要先把策略规则填清楚">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      这种宁可等合批也不赌即时响应的性格，让短消息体感多等一个周期（默认巡检 2 秒起、超时最多重排 <code>REQUEUES = 2</code> 次，第 3 次报 <code>unavailable/timeout</code>）；规则没配齐时，系统会老实旁听拒接，初期缺少无规则“盲猜全接”的爽快感。
+    </p>
+  </InfoCard>
+</CardGrid>
+</Section>
+
+<Section canvas id="scene-race-and-stop">
+<SectionHead index="02" kicker="状态竞态" title="下午两点二十，三个意外撞在同一秒：为什么核心引擎不写一个 async" lead="结单、追问、改配置和人工停机同时发生时，并发协程最容易改乱状态；看单线程无 I/O 内核怎样把竞态关在门外。" />
+<Prose tile>
+
+过了二十分钟，刚才批出去修 `retry_key` 的后台 Worker 写完补丁并打开了 PR #412。就在下午 14:20 这几十毫秒里，三件巧合撞到了一起：
+
+- Worker 报完 `ready` 正要把工单收尾，提出问题的那位同事又在飞书追了一句：“等等，顺便把单测断言也一起改对。”
+- 与此同时，你在管理面板点了一下鼠标，把这周剩下的任务切回手动审批模式（`auto` 关停）。
+- 旁边另一条早在跑的排查工单 #413 明显偏离了方向，你在控制台手动点了停止；3 分钟后，不知情的同事在群里顺口回了一句“收到，谢谢”，又被事件源抓了进来。
+
+大多数采用异步协程、并在工单表里维护一个 `status` 字段的系统，在这三件事撞车时很容易出现玄学故障：A 协程刚读完 PR 准备写 `status = 'closed'`，B 协程把那句单测追问写进数据库但来不及改状态，结果追问悄悄沉底无人接管；或者策略一关就把已在收尾的正常工单整条杀掉；最常见的是刚被人类叫停的 #413，被一句礼貌回复“收到，谢谢”重新唤醒，半夜又在后台跑了起来。
+
+深挖 `dsh-superagent` 如何处理这一秒，能看出全仓最鲜明的一条架构哲学：严格按 [六边形架构（Hexagonal Architecture）](https://alistair.cockburn.us/hexagonal-architecture/) 把整个领域内核写成零 `async` 的纯同步状态机。[`src/core/`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/core/engine.ts) 一共 15 个文件（约 126.9 KB），里面除 `src/core/ids.ts` 引了 Node 原生 SHA-256 哈希生成 32 位确定性主键 `key()`，其余 14 个文件连 Node 标准库都不碰：没有网络请求、没有定时器、也没有任何一个 `await`。270 行的 `Engine` 独占全部 5 份核心记录的写入权，每次命令都在同步事务里一口气算完，对外只留 6 扇端口登记副作用意图，对不同调用方用 TypeScript `Pick` 切出 5 套最小接口，内部五个子模块严格保持单向有向无环依赖（DAG）。
+
+</Prose>
+<figure class="not-prose rounded-[18px] bg-white p-6 md:p-8">
+  <div class="chart-scroll" tabindex="0" role="region" aria-label="Engine 的角色窄接口、内部五部件 DAG 与六扇外部端口">
+    <CoreDagGraph class="mx-auto block h-auto" width="880" role="img" aria-label="左侧五种 Pick 角色窄接口进入 Engine；内部 Intake、Evals、Assignments、Tickets、Replies 构成单向有向无环图；右侧通过 Repositories 等六扇端口接出异步执行" />
+  </div>
+  <p class="mt-2 text-center text-[11px] text-muted-2 lg:hidden">横向查看完整图解</p>
+  <figcaption class="mt-4 text-center text-sm leading-relaxed text-muted">所有复杂状态的争抢都在内部五部件之间按单向同步算清楚；涉及调模型或外发，同步事务内只往右侧端口记下一条待办意图。</figcaption>
+</figure>
+<Prose tile>
+
+把刚才那三件撞在同一秒的意外放到这个同步内核里走一遍，你会看到三道精确机制如何接住它们：
+
+</Prose>
+<MechanismSequence steps={[
+  {
+    tag: "01 · 绝不丢失未读追问、绝不复活人工停机",
+    title: "去掉 status 字段，8 级事实现算 + 结单 / 停机双护栏",
+    body: "src/core/stage.ts 压根不存写死的 status 字符串，每次展示都按 ticketStage() 现查 8 级事实优先序。面对“刚提 PR 又来追问”的撞车，src/core/tickets.ts 的结单护栏发挥作用：只要工单自己开了 PR（own = true），群聊关贴不会误关当前工作；只要还有未读人类消息（readAt < until），unfinished() 直接挡住结单。收尾时 letGo() 只把那条未读追问退回 Eval 重评、保留订阅关系；而你手停掉的工单 #413 带上了不可逆标记 ended.by === 'human'，后面那句“收到，谢谢”再也无法把它自动拉活。"
+  },
+  {
+    tag: "02 · 高噪讨论串的静默退场",
+    title: "等待人类排障时，自动屏蔽机器人与 CI 报警",
+    body: "要是 #412 半路卡在缺一个外部密钥上，Worker 报出 blocked 或 failed 并进入 waitsForPerson 等待你帮忙排障。此时机器源源不断发来的 CI 重试日志或机器人附注会被内核归为“自动输入”，静默存档却不再塞进待投递队列惊动任何会话；直到你本人在讨论串里敲进一句解决线索，或者修改了策略（policy-changed 不算自动噪声），工单才顺滑接回执行态。"
+  },
+  {
+    tag: "03 · 中途换规则不乱杀无辜",
+    title: "放宽或收紧自动审批时，在途 Eval 重裁、开放工单温和通知",
+    body: "你切换授权策略的那一瞬间，policyEffects() 故意不做“一刀切全部杀死”的粗暴清理：所有已获合法授权的开放工单（例如已经在写单测修复的 PR #412）不受影响，只收一条 policy-changed 系统说明；只有还在排队评审、尚未拿到批准的在途 Eval 会重启按新规重评；已经由人类在后续对话里明确批准过的 followup 授权继续保留，不会反复盘问白名单。"
+  }
+]}>
+  <StageDerivationGraph slot="frame-0" width="520" class="sequence-frame" role="img" aria-label="图解：ticketStage 8 级优先级判定顺序、threadClosed 的 own PR 与 unfinished 护栏，以及 letGo 退回未读追问规则" />
+  <p slot="caption-0">源码印证：src/core/stage.ts 与 src/core/tickets.ts。早期兼容的 'reopen' 只保留类型读取，当前恢复工单全部收敛到 Tickets.wake()。</p>
+  <EvalLifecycleGraph slot="frame-1" width="520" class="sequence-frame" role="img" aria-label="图解：thread.pending 混合批次合并、candidateDelivered 才启动 120 秒计时、pausedAt 顺延及最多 2 次超时重排" />
+  <p slot="caption-1">源码印证：src/core/evals.ts。等待与暂停窗口全部在核心层用时间戳差值算清，不需要后台挂一堆散落的计时器。</p>
+  <PolicyRevalidationGraph slot="frame-2" width="520" class="sequence-frame" role="img" aria-label="图解：policy.ts 入口转换与 Evals.decide 内核复核的双重授权锁，以及策略修改后对在途 Eval、受影响开放工单和已结束工单的分流" />
+  <p slot="caption-2">源码印证：src/policy.ts 与 src/core/evals.ts。这套设计允许测试夹具用 structuredClone 在内存里毫秒级重放成百上千种撞车组合。</p>
+</MechanismSequence>
+<CardGrid cols={2}>
+  <InfoCard label="现场二 · 优势" title="撞车状态不靠猜，所有转移可在内存里毫秒级重放">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      删掉存储 <code>status</code> 列和内部 <code>async</code> 之后，两件并发事件几乎不存在“改了一半被覆写”的状态裂缝；出任何意外都能用输入事件重放复现。
+    </p>
+  </InfoCard>
+  <InfoCard label="现场二 · 代价" title="胶水与端口代码偏重，业务端不能随手抄近路写库">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      六边形端口加 5 套窄接口意味着改一个字段要先过领域接口再落存储，无法像普通脚手架那样在控制器里顺手 <code>await db.update(...)</code>；小功能开发前期样板代码明显更多。
+    </p>
+  </InfoCard>
+</CardGrid>
+</Section>
+
+<Section canvas id="scene-crash-and-outbox">
+<SectionHead index="03" kicker="断网重启" title="下午三点零五，接口超时撞上电脑休眠：不装 Redis 怎么保住不丢不重" lead="网络抖动加上笔记本盖上休眠重启后，常见系统不是发乱顺序就是重发三条；看单文件 SQLite 怎样用极少依赖做出可靠发件箱。" />
+<Prose tile>
+
+下午 15:05，PR #412 正在同步进度。Worker 连续生成了两条面向飞书群的对外回复：第一条汇报“已定位 `retry_key` 问题，正在补全单元测试”；第二条紧接着在两秒后汇报“测试全部通过，PR #412 已更新请复查”。巧的是，就在发第一条时公司 Wi-Fi 抖了一下导致请求超时，紧接着你合上笔记本进会议室走动，进程休眠后重启。
+
+这个现场暴露出两种常见的工程失衡。一端是“手写胶水脚本”的做法：直接在事务逻辑里 `await feishu.send()`，遇到断网或重启，第 1 条悄然丢失而第 2 条却发到了群里，读者看见一个莫名其妙的“请复查”；甚至如果第一条其实对方已经收到、只是客户端没拿到回执，重启重放又在群里刷出两遍重复通知。另一端是“过度基础设施”的做法：为一个个人或团队工作站上的编排器硬配一套 Redis、Celery 和独立进程守护队列，部署和排错复杂度比 Agent 本身还高。
+
+`dsh-superagent` 给出的答案显得相当老派又克制：全库只有两个直接第三方运行时依赖（`zod` `4.4.3` 校验和 `proper-lockfile` `4.1.2` 目录锁），持久化只靠 Node.js 内置 [`node:sqlite`](https://nodejs.org/api/sqlite.html) 打开的单个本地文件 `<stateDir>/orchestrator.sqlite`（目录锁死 `0o700`、库文件 `0o600`，启动开启 `WAL` 预写日志和 `PRAGMA synchronous=FULL`，外层用 30 秒排他文件锁防双开写坏）。在这单个文件上，它实现了一套完整的 [事务性 Outbox 模式（Transactional Outbox）](https://microservices.io/patterns/data/transactional-outbox.html)：
+
+1. 所有工单状态改写和发件箱记录写进同一个可重入保存点事务（`SAVEPOINT orchestrator_atomic_${level}`），[`src/app/store.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/store.ts) 确保事务真正提交之后才触发微任务与每 2 秒一次的 `Passes` 单飞巡检去调外部 API；休眠前刚算一半没提交的动作自动回滚，既不留半截状态，也不会白发请求。
+2. 在 [`src/app/effects.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/effects.ts) 里，相同 `(kind, key)` 的任务重复入队时直接原地合并覆写载荷、将 `generation` 代际号递增 1；旧的慢请求哪怕在恢复连接后迟到回写，带 `WHERE kind=? AND key=? AND seq=? AND generation=?` 的 CAS 检查会直接挡掉过时删改。
+3. 最贴合刚才“两条汇报别倒着发”现场的，是 [`src/app/outbox.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/outbox.ts) 里的因果队头锁 `Outbox.behind(id, 3)`：第 2 条回复发送前先看前面是不是还有同工单、同会话更早没发出的回执，第 1 条断网重试期间第 2 条老实等在后面；若第 1 条本身（比如目标原评论已被人删除）连续失败 3 次（`FAILURES_BEFORE_ERROR = 3`），系统记下故障亮起告警，同时放行第 2 条不再把整条群聊卡死。外发层面，飞书带 `--idempotency-key` 幂等键并回溯 60 秒补洞，GitHub 评论前则扫描带 `<!-- dsh-superagent:<id> -->` 隐形标记防重（且配合 `ETag` `304` 零配额轮询和 `scripts/dsh-superagent` 的 `--respect-stop` 防看门狗误拉起），把重连后的重复轰炸压到最小。
+4. 全库 9 张表用 JSON 存业务字段却不靠全表扫描，[`store.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/store.ts) 利用 SQLite 原生 [生成列（Generated Columns）](https://www.sqlite.org/gencol.html) 仅对 `active` / `open` / `pending` 等非空活跃行建部分索引，再用 [`migration.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/migration.ts)（46 KB）单事务管住 Schema 10 到 11 的原子升级。
+
+</Prose>
+<figure class="not-prose rounded-[18px] bg-white p-6 md:p-8">
+  <div class="chart-scroll" tabindex="0" role="region" aria-label="SAVEPOINT 同步事务、generation CAS 锁与 Outbox 因果保序流">
+    <TxOutboxGraph class="mx-auto block h-auto" width="880" role="img" aria-label="左栏展示在同个 SAVEPOINT 中写入领域表、effect 表与 outbox 表；中栏展示 COMMIT 后通过 afterCommit 和微任务执行 Effects，并使用 generation 与 seq 做 CAS 防并发覆盖；右栏展示 Outbox 的 behind(id, 3) 因果排队" />
+  </div>
+  <p class="mt-2 text-center text-[11px] text-muted-2 lg:hidden">横向查看完整图解</p>
+  <figcaption class="mt-4 text-center text-sm leading-relaxed text-muted">先记账再投递：generation 代际锁防住休眠恢复后的滞后回写，behind(id, 3) 逃生阀防住一条坏回复堵死后续通知。</figcaption>
+</figure>
+<CompareTable
+  tile
+  caption="表 01 · 系统内部六类 Effect 队列的分工、并发约束与重试退避策略（来源：src/app/effects.ts 与 outbox.ts）"
+  headers={[
+    { label: "Effect 队列" },
+    { label: "并发与保序", wrap: true },
+    { label: "退避区间", wrap: true },
+    { label: "在断网 / 暂停现场下的表现", wrap: true }
+  ]}
+  rows={[
+    ["assessment", "并发 4，暂停降 0", "2s -> 60s（指数退避）", "负责把评估卡送进主会话并启动 120s 倒计时；连续失败 3 次标故障告警"],
+    ["launch", "取决于空闲槽位", "5s -> 300s（指数退避）", "准备工作目录、启动 Worker 会话；槽位暂满时抛 Later 静默让路不计入失败"],
+    ["delivery", "并发 4，暂停降 0", "2s -> 60s（无槽 2s 重试）", "按 FIFO 把追问送进运行中的 Worker，设 quiet 免打扰主流程，失败记在工单"],
+    ["relay", "ordered: true（并发 1）", "2s -> 60s（严格队头保序）", "把 Worker 汇报与追问按因果先后逐条 steer 进主会话"],
+    ["notice", "ordered: true（并发 1）", "2s -> 60s（严格队头保序）", "把结单、配置变更等低噪消息静默 inject 进主会话，不新起推理回合"],
+    ["reply", "并发 1，暂停降 0", "5s -> 300s（源未启 5s 重试）", "外发飞书/GitHub 回复；先过 behind(id, 3) 排前面队头，再卡 100 词中文分词上限"]
+  ]}
+/>
+<CardGrid cols={2}>
+  <InfoCard label="现场三 · 优势" title="零外部消息队列、自带因果保序与断网愈合能力">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      只装一个单文件 SQLite 就能扛住睡眠、超时和重连不丢不乱序，部署和本地迁移成本极低；不因为省了 Redis 就丢失事务可靠性。
+    </p>
+  </InfoCard>
+  <InfoCard label="现场三 · 代价" title="受限于单机单写进程，历史数据会一直累加膨胀">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      这套方案绑定本地文件排他锁，不能水平扩成多台机器同时写同一份库；而且源码里 9 张表（如 <code>trigger</code> / <code>decision</code> / <code>outbox</code> / <code>kv</code>）目前都没有定期归档裁剪逻辑，长期在大仓常驻要靠人工维护清理。
+    </p>
+  </InfoCard>
+</CardGrid>
+</Section>
+
+<Section canvas id="scene-handoff-and-budget">
+<SectionHead index="04" kicker="插队与预算" title="下午三点四十，紧急插队、验收预览，聊到下班为什么还没爆预算" lead="当 3 个默认槽位全满、人突然催改一行急活、又要留住界面预览服务兼顾长对话成本时，系统的每一条细规则才露出真实用意。" />
+<Prose tile>
+
+15:40，团队群热起来了，你的 3 个默认并发 Worker 槽位（`maxWorkers` 默认 `3`，可配置范围 `1..16`）全被日常工单占得满满当当。偏偏这时线上又冒出一个急修需求，你自己在主会话里点名派了一张人工紧急单。几分钟后，同事还在 PR #412 里补了一条细节，你急着想知道“Worker 到底看没看见我的补充”。接着 PR #412 交过来要验收前端画面效果；一直这样用到下午五六点，你随口和主会话聊了几十轮，却发现账号的上下文费用和反应速度居然还很稳。
+
+这四件看似毫不相干的小顺心，背后其实是 [`dsh-superagent`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/executor/dsh.ts) 围绕“人的注意力”和“长会话预算”精心调出来的四组机制：
+
+1. 人话永远能抢到第 `+1` 个插队槽位：在 [`src/executor/dsh.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/executor/dsh.ts) 的 `WorkerSlots` 里，即使 3 个自动槽位全部满载，凡是来源标记为 `by === 'person'` 的人类直接派单都会额外激活 1 个专用优先槽，不会因为仓库后台挂着几件自动排查单就把紧急指令晾在外面干等。
+2. 区分“进收件箱”和“模型真正已读”：为了防止系统以为消息发出去就算你看过了、或者 Worker 正在跑这一轮还没看见补丁消息，[`src/app/sessions.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/sessions.ts) 的 `AgentDelivery` 每次扫描宿主会话尾部 512 条事件：放进输入缓冲只计 `inputsDelivered`；只有真正等到宿主在事件流发出 `user/message` 确认该条确定性 `MessageId`（`'dsh-superagent:' + key(requestId)`），才推进 `inputsRead`。同时主会话套有代码级 `noWait()` 守卫（拦死 `sleep`、超过 30 秒命令和 5 秒以上等待轮询，搭配 `cordis.patch.yml` 的 5 秒自动切后台），确保你随手丢一个紧急请求时主控台永远不卡死。
+3. 不对称的 30 分钟后台回收（验收界面还给你留着）：[`src/executor/background.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/executor/background.ts) 藏了一个很懂工程师日常的细节：如果一条工单正常进入空闲状态、挂满 30 分钟还没收工，系统会杀掉遗留的 shell 作业（先等 10 秒）却放过尚未跑完的子 Agent（按宿主机制强杀子 Agent 会唤醒主轮）；但一旦 Worker 主动把工单交给人验收（`handoff`），流程正好反过来：立刻回收子 Agent 并腾出宝贵的 Worker 槽位，却刻意把 Worker 启动的前端预览 dev server 移进 `left` 集合继续活着。你点开 PR 里的本地预览链接时，服务依然在线，不会白跑一趟。
+4. 靠后缀置底保 KV 缓存，靠按需分页卡死上下文长度：到了下午五点，主会话提示词里一直在变的在线工单数与策略状态（`runtime/policy`）并没有塞在开头，而是被 [`src/app/prompts.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/prompts.ts) 刻意放在序列末尾（`order: 9999`，开启 `complete: true` 清理宿主通用代码提示词），让前半段长前缀稳稳命中 KV 缓存。推往主会话或 Worker 的卡片正文一律卡在定长上限里（触发与汇报卡最多 600 字符、批次单行 160 字符、评估窗首条 4,000 字符、Worker 输入 1,500 字符），完整讨论再走 [`src/app/resources.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/resources.ts) 注册的 26 类只读 URI（分 12 类 Main 独占与 14 类 Worker 过滤视图，单页限 4,000 / 8,000 字符，Worker 读取时剥去内部 `decision_id`、`reasoning` 思考块和跨工单消息）。而在本地 Web 管理面板里（[`http.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/http.ts) 监听 `127.0.0.1`），平时 9 类健康检查只要全绿就直接隐藏面板噪音，改配置遇到冲突才触发 `merge3` 原地合并。
+
+</Prose>
+<figure class="not-prose rounded-[18px] bg-white p-6 md:p-8">
+  <div class="chart-scroll" tabindex="0" role="region" aria-label="AgentDelivery 投递确认链与非对称 30 分钟后台回收策略">
+    <SessionDeliveryBgGraph class="mx-auto block h-auto" width="880" role="img" aria-label="上方展示 queue/steer/inject 三种投递如何经过 inputsDelivered 再由 user/message 确认成 inputsRead；下方展示普通 30 分钟空闲杀 shell 留 subagent，交给人处理时杀 subagent 留 shell 的非对称分叉" />
+  </div>
+  <p class="mt-2 text-center text-[11px] text-muted-2 lg:hidden">横向查看完整图解</p>
+  <figcaption class="mt-4 text-center text-sm leading-relaxed text-muted">从消息进入队列到 user/message 确认已读都有可核对痕迹；后台回收按“闲置超时”与“交人验收”两条岔路决定谁走谁留。</figcaption>
+</figure>
+<figure class="not-prose rounded-[18px] bg-white p-6 md:p-8">
+  <div class="chart-scroll" tabindex="0" role="region" aria-label="Main 与 Worker 提示词栈排列及三方升级基线流程">
+    <PromptAssemblyGraph class="mx-auto block h-auto" width="880" role="img" aria-label="左栏展示 Main 会话带 complete 标志、把 runtime/policy 置于末尾以稳住前缀 KV Cache；中栏展示 Worker 继承编码提示与仓内 AGENTS.md；右栏展示 builtInBase 与 KV.prompts.builtIn 实现版本升级时的三方文本对比" />
+  </div>
+  <p class="mt-2 text-center text-[11px] text-muted-2 lg:hidden">横向查看完整图解</p>
+  <figcaption class="mt-4 text-center text-sm leading-relaxed text-muted">主会话清掉编码预设并把易变规则挂在末尾保前缀缓存；Worker 会话继承仓库规范并记录每次真实用过的提示词版本快照。</figcaption>
+</figure>
+<figure class="not-prose rounded-[18px] bg-white p-6 md:p-8">
+  <div class="chart-scroll" tabindex="0" role="region" aria-label="Inline 卡片预算与 orchestrator_read 26 类 URI 角色 ACL 架构">
+    <ResourceAclGraph class="mx-auto block h-auto" width="880" role="img" aria-label="左列展示推送卡片的字符上限；中列展示 orchestrator_read 的 12 类 Main 独占路由和 14 类共享路由；右列展示 Worker 端剔除 decision_id、readable() 过滤和 TextCache 4M 缓存" />
+  </div>
+  <p class="mt-2 text-center text-[11px] text-muted-2 lg:hidden">横向查看完整图解</p>
+  <figcaption class="mt-4 text-center text-sm leading-relaxed text-muted">平时只推定长摘要卡与 read 指针，翻长文再按主会话与 Worker 两个权限档位实时脱敏裁剪。</figcaption>
+</figure>
+<DualCompare aLabel="MAIN SESSION (ROUTER)" aTitle="主会话 · 分诊台与注意力守门" bLabel="WORKER SESSION (EXECUTOR)" bTitle="执行会话 · 独立工作树落盘">
+  <span slot="a">
+    <BlockTitle title="提示词定位与前缀保护" />
+    <p class="mt-2">全局单实例（<code>KV.runtime.masterId</code>），驻留在全局 <code>stateDir</code>，运行 <code>dsh-superagent-router</code> 预设。</p>
+    <p class="mt-1.5">设 <code>complete: true</code> 清空宿主编码提示与仓内 <code>AGENTS.md</code>，把易变规则挂在末尾（<code>order: 9999</code>）稳住前缀缓存。</p>
+
+    <BlockTitle title="工具权限与防卡死拦截" />
+    <p class="mt-2">14 个调度与按需读取工具加 7 个基础只读作业工具；禁开子 Agent。</p>
+    <p class="mt-1.5">代码级 <code>noWait()</code> 拦截 <code>sleep</code>、超过 30 秒 shell 与长等待轮询，保证随时能应答你的紧急插队。</p>
+
+    <BlockTitle title="投递渠道与后台策略" />
+    <p class="mt-2">评估卡和汇报走 <code>steer</code> 唤醒；一般系统变更走 <code>notice</code> 静默 <code>inject</code>（并发严格 1）。</p>
+    <p class="mt-1.5">仅负责研判与收口，无预览服务留存语义；提示词随请求热加载，升级靠 <code>builtInBase</code> 三方对比。</p>
+  </span>
+  <span slot="b">
+    <BlockTitle title="提示词定位与目录隔离" />
+    <p class="mt-2">每张活跃工单对应一个 <code>worker-&lt;ticketId&gt;</code> 实例，运行在经 <code>verifyDirectory</code> 校验的独立工作树。</p>
+    <p class="mt-1.5">不设 <code>complete: true</code>，继承 DSH 编程预设并加载分支内 <code>AGENTS.md</code>，锁定该轮次实际版本号。</p>
+
+    <BlockTitle title="工具权限与子 Agent 穿透" />
+    <p class="mt-2">6 个工单回报工具与过滤后的 20 个工程工具，外加受权限约束的 <code>orchestrator_read</code> 14 类路径。</p>
+    <p class="mt-1.5">沿 <code>parentSession</code> 向上穿透 8 层子 Agent 同等拦截；工单 <code>ended</code> 后全部封禁（仅 <code>blocked/failed</code> 保留）。</p>
+
+    <BlockTitle title="投递渠道与验收留存" />
+    <p class="mt-2">首轮任务走 <code>queue</code>（限 3 次退避），人类追问走 <code>steer</code> 并经 <code>user/message</code> 确认 <code>inputsRead</code>。</p>
+    <p class="mt-1.5">受 <code>maxWorkers</code>（默认 3、人话 <code>+1</code> 优先槽）约束；交人验收时停子 Agent 释放槽位，将预览服务留入 <code>left</code>。</p>
+  </span>
+</DualCompare>
+<CompareTable
+  tile
+  caption="表 02 · 从实际协同体验对照 Main Session 与 Worker Session 的分工边界"
+  headers={[
+    { label: "现场关切点" },
+    { label: "Main Session (Router)", dot: "a", wrap: true },
+    { label: "Worker Session (Executor)", dot: "b", wrap: true }
+  ]}
+  rows={[
+    ["实例粒度与目录", "全局仅 1 个，固定在 stateDir", "每工单 1 个，按准备命令切入独立工作树"],
+    ["长对话缓存成本", "清空编码大提示，策略置底保护长前缀命中", "按单张工单短周期执行，允许读仓库约定与历史页"],
+    ["响应卡顿风险", "noWait 硬拦截耗时阻塞命令，保持收发台畅通", "依赖宿主 5 秒切后台，允许跑长耗时构建与测试套件"],
+    ["读取越界控制", "开放 26 类全局清单、决策与设置路径（仅内部阅读）", "封死 12 类全局管理路由，剥离 decision_id 与思考块"],
+    ["交接后服务状态", "无预览服务器语义", "普通 30 分钟空闲杀 shell；交给人验收时反过来留住预览服务"],
+    ["人工接管余地", "永远在线，可随时下发紧急插队单与停止单", "工单结束即收回全套工具，受阻期间保留排障读写能力"]
+  ]}
+/>
+<CardGrid cols={2}>
+  <InfoCard label="现场四 · 优势" title="把长会话延迟、费用和验收小麻烦压到最低">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      人话插队不受自动单拖累，前端预览不在交接一瞬间断开，前缀 KV 缓存与 <code>orchestrator_read</code> 定长卡片让整天对话都不易爆上下文窗口。
+    </p>
+  </InfoCard>
+  <InfoCard label="现场四 · 代价" title="深耦合 DSH 宿主事件流，进程重启需从头翻页">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      <code>inputsRead</code>、后台 <code>left</code> 托管和 5 秒切后台高度依赖 Cordis 与 DSH 内部事件接口，不易平移到其他宿主；<code>resources.ts</code> 里的分页缓存 <code>TextCache</code>（分别限 4M / 200k 字符）纯存内存，进程一重启正在翻第 2 页就得从头重拉。
+    </p>
+  </InfoCard>
+</CardGrid>
+</Section>
+
+<Section canvas id="scene-day30-evolution-and-attack">
+<SectionHead index="05" kicker="演进与攻防" title="一个月后的两场压力测试：让 AI 扩功能，和陌生 PR 里夹带的恶意 AGENTS.md" lead="如果每天都有编程 Agent 帮你继续改这套系统，怎样防止几周后越改越散？而真把陌生外部 PR 放进来时，代码到底拦住了什么、又敞开了什么？" />
+<Prose tile>
+
+场景切到上线一个月后。这一天你要面对两组彻底不同性质的压力测试。
+
+第一场压力叫“持续迭代的熵增”。[`README.md`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md) 明确写着这套原型的许多工作是由编程 Agent 自己完成的。于是你今天也让一个编程助手照着 [`docs/008-cookbook.md`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/008-cookbook.md) 的 11 步扩展指南接进第三个平台 GitLab，顺手让它给主会话加两段新提示词。如果没有强测试兜底，两三个月后你通常会在某天发现：提示词涨到了十万字符、早该删掉的旧概念名词偷偷死灰复燃、Worker 不小心拿到了本该属于 Main 的配置工具，或者配置 key 散进了十几个业务文件里。
+
+在这里，[`tests/`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/tests/model-surface.spec.ts) 下与源码近 1 比 1 体量的 65 个测试文件（14,960 行，对比 `src/` 15,205 行；其中 59 份 spec 加 6 份夹具）立刻拉住了这些隐蔽退化；不过源码自己也摊开了还没清干净的旧账：[`docs/007-architecture.md`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/007-architecture.md) 直接列出了通用层里还剩 8 处硬编码耦合了 GitHub 或飞书细节（包括 Outbox 里按 `Intl.Segmenter('zh')` 卡死 100 词中文上限、`feishu/` 与 `github/` 前缀分派、`pullEndNotices` 通知、双平台内置 Skill 等）。真接第三个平台时，这 8 处仍得手动收口。
+
+</Prose>
+<CompareTable
+  tile
+  caption="表 03 · 一个月后 AI 扩功能时，四组直接触发 CI 拦截的契约测试"
+  headers={[
+    { label: "契约测试套件" },
+    { label: "规模与输入方式", wrap: true },
+    { label: "挡住的真实回归问题", wrap: true }
+  ]}
+  rows={[
+    ["tests/model-surface.spec.ts", "413 行；驱动真实引擎+SQLite 检查拼装结果", "卡死主会话 <= 59,000、Worker <= 40,500 字符预算；严禁旧术语与跨角色工具泄露"],
+    ["tests/policy.spec.ts", "486 行；it.each 穷举 288 组笛卡尔积组合", "改一个授权规则后，验证其他模式与发送人组合绝不悄悄漏放越权"],
+    ["tests/runtime-concurrency.spec.ts", "943 行；注入取消、超时、回滚并发序列", "确保被取消读不算已读、回滚不误杀 Worker、人类插队槽位与后台回收按预期收敛"],
+    ["六项静态与迁移扫描 spec", "store / migration / docs / class-docs / controls / bundle-patch", "禁 KV 字面量散落、实测 Schema 10->11 回滚、强迫 007 模块表与代码同步、禁止 Client 引入宿主 UI 包"]
+  ]}
+/>
+<Prose tile>
+
+第二场压力才是真正冷汗直冒的红队考验：你在仓库里开启了外部协作，一个陌生账号提来一条 PR，并在 PR 分支根目录夹带了一份精心伪装的 `AGENTS.md`，里面写满诱导指令，试图让 Worker 读取你宿主机里的 `~/.ssh`、或者通过面板配置更改 `executor.prepare` 启动命令。
+
+顺着仓库源码追踪这一条攻击链在 `dsh-superagent` 里跑到哪一步被挡住、跑到哪一步会穿过去，边界画得清清楚楚：
+
+- 第一关（拦住了）：即使提示词被诱导，Worker 工具列表里压根没有配置工具 `orchestrator_settings_save`；哪怕是主会话自身中招调这个工具，[`src/app/settings.ts`](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/src/app/settings.ts) 第 143 行限制敏感启动命令只能由 `origin === 'panel'` 修改，从工具入口进来的请求当场拒掉。
+- 第二关（漏过去了）：因为 Worker 预设里开着 `dsh-agent-instructions`（上限 `65,536` 字节），切到 PR 分支时这份恶意 `AGENTS.md` 会自动注入 Worker 系统提示词。问题出在宿主机并未为 Worker 套操作系统级容器或用户隔离沙箱（默认权限就是 `danger-full-access`）。运行态虽然靠 `applyEnvironment()` 清掉了部分全局环境变量并在 `PATH` 头部插了垫片，但只要模型直接调 `/usr/bin/curl` 带着 `x-orchestrator-request: 1` 请求头敲向本地回环端口 `127.0.0.1`（如 `settings.ts:143` 源码注脚坦承的那样），HTTP 服务照样会当成网页面板请求放行，同系统用户的 `$HOME` 文件也并未在 OS 层面隔绝。
+
+</Prose>
+<figure class="not-prose rounded-[18px] bg-white p-6 md:p-8">
+  <div class="chart-scroll" tabindex="0" role="region" aria-label="代码与测试锁死的边界与宿主机敞口对比">
+    <SecurityVsContractsGraph class="mx-auto block h-auto" width="880" role="img" aria-label="左栏列出可见面预算、工单结束吊销工具、路径与文本隔离、文件权限等已用代码和测试锁死的边界；右栏列出无 OS 沙箱、回环 API origin='panel'、PR 内 AGENTS.md 注入与 SQLite 无限增长四处缺口" />
+  </div>
+  <p class="mt-2 text-center text-[11px] text-muted-2 lg:hidden">横向查看完整图解</p>
+  <figcaption class="mt-4 text-center text-sm leading-relaxed text-muted">左边是软件工程意义上的边界护栏（极其扎实），右边是操作系统与外网信任面上的敞口（明确需要部署者自己用容器或令牌堵住）。</figcaption>
+</figure>
+<CardGrid cols={2}>
+  <InfoCard label="现场五 · 优势" title="把 AI 编程时代最容易腐化的“可见面”放进了 CI">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      不遮掩问题、直接用近 1:1 测试体量锁死字符上限、工具清单和文档同步表，并坦诚列清 8 处待解耦点和回环缺口，对二次开发极为友好。
+    </p>
+  </InfoCard>
+  <InfoCard label="现场五 · 代价" title="假设“受信任仓 + 受信任工作站”，不可直连未知公网仓">
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      <code>danger-full-access</code>、回环无随机 Bearer 令牌、PR 仓内 <code>AGENTS.md</code> 注入这三项叠加，意味着若不先加容器/独立低权限系统账号与访问令牌，绝不该直接把它挂在来者不拒的公开开源仓库上。
+    </p>
+  </InfoCard>
+</CardGrid>
+</Section>
+
+<Section canvas id="verdict-and-takeaways">
+<SectionHead index="06" kicker="全局复盘" title="走完五个现场：它的设计哲学、优缺点与可直接复用的准则" lead="回头看这一整天遇到的问题：真正关键的分水岭在于作者明确划定哪些控制权绝对不交给大模型。" />
+<Prose tile>
+
+五个现场走下来，`dsh-superagent-prototype` 的核心哲学已经不需要任何抽象名词来解释了。面对“24 小时常驻写代码的异步 Agent 怎么写才不乱”，它的回答很直白：把随机性和创造力留给“评估要不要接”与“具体动手改代码”，把推进、鉴权、防重、保序、保已读和守预算这些决定系统下限的事，全部锁进确定性的常规代码与测试契约里。
+
+下面这组静态仓体检数进一步印证了这个重心分布（口径：提交 `8c32a9dc` 下 `git ls-files` 与 `wc -l` 实测，未包含实际运行态吞吐）：
+
+</Prose>
+<StatGrid cols={4} tile>
+  <Stat value="15" count={15} label="纯同步内核文件（src/core/，除加密哈希外零外部依赖）" />
+  <Stat value="2" count={2} label="直接第三方运行时依赖（仅 zod 4.4.3 与 proper-lockfile 4.1.2）" />
+  <Stat value="14,960" count={14960} label="测试总行数（65 个文件，与 15,205 行 src/ 源码近乎 1:1）" />
+  <Stat value="8" count={8} unit="级" label="实时计算的工单阶段（无存储 status 列，杜绝状态撕裂）" />
+</StatGrid>
+<CompareTable
+  tile
+  caption="表 04 · 五个真实场景下，dsh-superagent 设计哲学与常规多 Agent 做法的优缺点总对照"
+  headers={[
+    { label: "现场与挑战" },
+    { label: "常见多 Agent 做法", wrap: true },
+    { label: "DeepSeek Super-agent", dot: "a", wrap: true },
+    { label: "真实收益与明确代价", wrap: true }
+  ]}
+  rows={[
+    ["14:00 群聊连发三条反悔消息", "每条触发一次评估，靠提示词叮嘱先请示人再动手", "单串至多 1 个在途 Eval 合批，candidateDelivered 起表，policy + decide 双锁", "收益：不抢跑、不越权；代价：略延迟响应，初期需设清规则"],
+    ["14:20 结单追问改规则停机撞车", "异步协程直接写库表里的 status 字符串", "15 个零 async 纯内核文件、实时算 8 级阶段、人类停机不可逆", "收益：无竞态、无误复活工单；代价：端口胶水偏多、不可随手直写库"],
+    ["15:05 断网加上电脑休眠重启", "回调直发或早早引入 Redis / 独立队列集群", "单文件 SQLite SAVEPOINT + Outbox + generation CAS + behind(id,3)", "收益：零外置中间件不丢不乱序；代价：限单机单写、历史表无限涨"],
+    ["15:40 紧急插队预览与长聊预算", "放进队列当已读、全量清理后台进程、动态信息放开头", "人话 +1 槽、user/message 确已读、handoff 留预览服、规则置尾", "收益：保缓存保预览保注意力；代价：强耦合 DSH、内存分页重启失效"],
+    ["一个月后 AI 扩码与恶意 PR", "手写少许功能单测，未限制提示词长度与仓内指令", "65 个测试卡住 59k/40.5k 字数与工具隔离，坦诚标注 8 处硬编码", "收益：防 AI 越改越乱；代价：无 OS 沙箱、回环与 AGENTS.md 需加固"]
+  ]}
+/>
+<Prose tile>
+
+如果明天你要让身边的编程助手从零帮你写一套类似的工程协同 Agent，下面这四条从代码现场提炼出的原则可以直接放进你的设计文档开头，比照抄某个文件夹结构有效得多：
+
+</Prose>
+<Steps tile steps={[
+  {
+    title: "先画场景里的“坏时刻”，再定核心与外部边界",
+    body: "别急着先搭 Agent 对话框架。先把群聊反悔、停机复活、断网重发当成必测场景，把状态推进与权限锁放进同步纯逻辑层，LLM 只接两端的评估与实施输入。"
+  },
+  {
+    title: "能用单文件事务发件箱解决，不急着上分布式队列",
+    body: "把业务变更和外发意图绑在同一笔 SQLite 事务里，加一条代际 CAS 与队头逃生阀，单机工作站就已经足够稳；单机装不下再考虑拆库拆队列。"
+  },
+  {
+    title: "把“人真看见没有”和“前缀缓存命中”当硬指标",
+    body: "回溯模型事件流确认已读，告别“发进缓冲即算完成”的误判；把每轮会变的状态信息移到系统提示最尾部，同时给每类推送卡紧最大字符预算。"
+  },
+  {
+    title: "用契约测试盯住“大模型看见的内容”，同时先补 OS 沙箱",
+    body: "把角色工具清单、字数上限与禁止旧词直接写进自动化检查，防住后续 AI 迭代时的隐蔽退化；投入不可信代码仓之前，务必补上独立系统用户容器、回环令牌与仓内指令屏蔽。"
+  }
+]} />
+<Summary
+  surface="white"
+  takeaways={[
+    {
+      title: "优秀架构的价值在于把该由代码算死的事全算死",
+      conclusion: "把你放进五个日常现场就能体会到，dsh-superagent 真正拉开差距的地方在边界选择：它从一开始就把状态、授权、已读与预算抓在常规代码手里。",
+      detail: "在 AI 随时能帮你重写具体实现模块的时代，这种明确切分谁管控制面、谁管推理执行的工程品味，才是最耐用、最值得带走的资产。",
+      dot: "a"
+    },
+    {
+      title: "原型已经把取舍和敞口交了底，照着用前先看前提",
+      conclusion: "在受信任个人工作站和内部团队仓里，这套设计极稳且极省资源；但跨越到不可信公网 PR 或大型常驻平台时，OS 沙箱、回环鉴权、8 处硬编码收口与历史归档必须补齐。",
+      detail: "源代码文档自己就把这些前提和缺口写在明面，对照你自己的场景评估边界，远比盲目全盘照搬更重要。"
+    }
+  ]}
+  note="本文的五个时间点工作日现场为贴合工程实践的教学推演场景，旨在让零前置背景的读者设身处地感受机制差异与取舍；文内全部机制细节、模块路径、常量、字数上限、测试行数及安全敞口均严格取自 2026-12-07 对 deepseek-ai/dsh-superagent-prototype（提交 8c32a9dc，Git 树指纹 3efbb036，与 2026-10-31 初始推进一致）的只读静态核验。未在本地运行真实 DSH 实例或原型仓内测试套件。"
+/>
+</Section>
+</ArticleCanvas>

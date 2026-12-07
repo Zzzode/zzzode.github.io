@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" fill="none" font-family="var(--font-sans)">
+  <defs>
+    <marker id="dag-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--color-muted-2)"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="28" font-size="17" font-weight="600" fill="var(--color-ink)">Engine 内部结构：角色窄接口、单向部件 DAG 与六扇外部端口</text>
+  <text x="24" y="48" font-size="12" fill="var(--color-muted)">左侧把调用权按角色切分；中间五部件只沿一个方向依赖；右侧端口在同步事务结束后接手异步执行。</text>
+
+  <rect x="24" y="68" width="184" height="298" rx="18" fill="var(--color-paper)"/>
+  <text x="40" y="92" font-size="12" font-weight="600" fill="var(--color-muted)">调用方角色 (Pick)</text>
+
+  <rect x="40" y="106" width="152" height="40" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="50" y="124" font-size="11.5" font-weight="600" fill="var(--color-ink)">EngineForSources</text>
+  <text x="50" y="139" font-size="10.5" fill="var(--color-muted)">receive · bind · closed</text>
+
+  <rect x="40" y="152" width="152" height="40" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="50" y="170" font-size="11.5" font-weight="600" fill="var(--color-ink)">EngineForMainSession</text>
+  <text x="50" y="185" font-size="10.5" fill="var(--color-muted)">decide · attach · note</text>
+
+  <rect x="40" y="198" width="152" height="40" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="50" y="216" font-size="11.5" font-weight="600" fill="var(--color-ink)">EngineForExecutor</text>
+  <text x="50" y="231" font-size="10.5" fill="var(--color-muted)">started · read · report</text>
+
+  <rect x="40" y="244" width="152" height="40" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="50" y="262" font-size="11.5" font-weight="600" fill="var(--color-ink)">EngineForPeople</text>
+  <text x="50" y="277" font-size="10.5" fill="var(--color-muted)">stop · retry · dismiss</text>
+
+  <rect x="40" y="290" width="152" height="60" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="50" y="309" font-size="11.5" font-weight="600" fill="var(--color-ink)">Settings + Passes</text>
+  <text x="50" y="325" font-size="10.5" fill="var(--color-muted)">policyChanged</text>
+  <text x="50" y="340" font-size="10.5" fill="var(--color-muted)">evaluateDue (每 2s)</text>
+
+  <rect x="234" y="68" width="290" height="298" rx="18" fill="var(--color-paper)"/>
+  <circle cx="252" cy="88" r="3.5" fill="var(--color-blue)"/>
+  <text x="262" y="92" font-size="12" font-weight="600" fill="var(--color-ink)">Engine 事务外壳 · 五部件单向 DAG</text>
+
+  <rect x="252" y="108" width="116" height="54" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="310" y="131" font-size="13" font-weight="600" fill="var(--color-ink)" text-anchor="middle">Intake</text>
+  <text x="310" y="149" font-size="10.5" fill="var(--color-muted)" text-anchor="middle">去重 · 扇出 · 唤醒</text>
+
+  <rect x="390" y="108" width="116" height="54" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="448" y="131" font-size="13" font-weight="600" fill="var(--color-ink)" text-anchor="middle">Evals</text>
+  <text x="448" y="149" font-size="10.5" fill="var(--color-muted)" text-anchor="middle">批评估 · 超时 · 重排</text>
+
+  <rect x="252" y="184" width="116" height="54" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="310" y="207" font-size="13" font-weight="600" fill="var(--color-ink)" text-anchor="middle">Assignments</text>
+  <text x="310" y="225" font-size="10.5" fill="var(--color-muted)" text-anchor="middle">派工 · 读确认 · 报告</text>
+
+  <rect x="390" y="184" width="116" height="54" rx="11" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <text x="448" y="207" font-size="13" font-weight="600" fill="var(--color-ink)" text-anchor="middle">Tickets</text>
+  <text x="448" y="225" font-size="10.5" fill="var(--color-muted)" text-anchor="middle">授权 · 订阅 · 恢复</text>
+
+  <rect x="320" y="264" width="122" height="54" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="381" y="287" font-size="13" font-weight="600" fill="var(--color-ink)" text-anchor="middle">Replies</text>
+  <text x="381" y="305" font-size="10.5" fill="var(--color-muted)" text-anchor="middle">ack · answer · result</text>
+
+  <path d="M368 135 H386" stroke="var(--color-muted-2)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#dag-arrow)"/>
+  <path d="M335 162 L416 182" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#dag-arrow)"/>
+  <path d="M448 162 V180" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#dag-arrow)"/>
+  <path d="M368 211 H386" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#dag-arrow)"/>
+  <path d="M320 238 L355 260" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#dag-arrow)"/>
+  <path d="M442 238 L407 260" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#dag-arrow)"/>
+
+  <text x="252" y="344" font-size="10.5" fill="var(--color-muted)">Engine.ts 共 270 行，所有变更先过 repo.atomic()</text>
+
+  <path d="M208 216 H230" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#dag-arrow)"/>
+  <path d="M524 216 H536" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#dag-arrow)"/>
+
+  <rect x="540" y="68" width="196" height="298" rx="18" fill="var(--color-paper)"/>
+  <text x="556" y="92" font-size="12" font-weight="600" fill="var(--color-muted)">六扇外部端口 (ports.ts)</text>
+
+  <rect x="552" y="106" width="172" height="36" rx="9" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="562" y="128" font-size="11.5" fill="var(--color-ink)"><tspan font-weight="600">Repositories</tspan> · Store</text>
+
+  <rect x="552" y="148" width="172" height="36" rx="9" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="562" y="170" font-size="11.5" fill="var(--color-ink)"><tspan font-weight="600">Policy</tspan> · gate/revalidate</text>
+
+  <rect x="552" y="190" width="172" height="36" rx="9" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="562" y="212" font-size="11.5" fill="var(--color-ink)"><tspan font-weight="600">SourceScope</tspan> · Registry</text>
+
+  <rect x="552" y="232" width="172" height="36" rx="9" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="562" y="254" font-size="11.5" fill="var(--color-ink)"><tspan font-weight="600">Assessor</tspan> · MasterAssessor</text>
+
+  <rect x="552" y="274" width="172" height="36" rx="9" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="562" y="296" font-size="11.5" fill="var(--color-ink)"><tspan font-weight="600">Executor</tspan> · DshExecutor</text>
+
+  <rect x="552" y="316" width="172" height="36" rx="9" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="562" y="338" font-size="11.5" fill="var(--color-ink)"><tspan font-weight="600">Outbox</tspan> · 保序外发队列</text>
+</svg>

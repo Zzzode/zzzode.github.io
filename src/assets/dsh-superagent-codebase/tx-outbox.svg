@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" fill="none" font-family="var(--font-sans)">
+  <defs>
+    <marker id="txo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--color-muted-2)"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="28" font-size="17" font-weight="600" fill="var(--color-ink)">事务性 Outbox：同一条 SQLite 连接锁住状态与副作用</text>
+  <text x="24" y="48" font-size="12" fill="var(--color-muted)">Passes 每 2s 单飞泵送；提交前全回滚，提交后靠 generation CAS 与 outbox.pending 保序防并发冲突。</text>
+
+  <rect x="24" y="68" width="230" height="300" rx="18" fill="var(--color-paper)"/>
+  <circle cx="42" cy="88" r="3.5" fill="var(--color-blue)"/>
+  <text x="52" y="92" font-size="12.5" font-weight="600" fill="var(--color-ink)">1. 同步 SAVEPOINT 事务</text>
+  <text x="42" y="110" font-size="10.5" font-family="var(--font-mono)" fill="var(--color-muted)">SAVEPOINT orchestrator_atomic_*</text>
+
+  <rect x="42" y="124" width="194" height="62" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="54" y="146" font-size="12" font-weight="600" fill="var(--color-ink)">领域表 (Engine)</text>
+  <text x="54" y="164" font-size="11" fill="var(--color-muted)">trigger / thread / ticket</text>
+  <text x="54" y="179" font-size="10.5" fill="var(--color-muted-2)">含生成列部分索引</text>
+
+  <rect x="42" y="196" width="194" height="58" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="54" y="218" font-size="12" font-weight="600" fill="var(--color-ink)">effect 队列表</text>
+  <text x="54" y="236" font-size="11" fill="var(--color-muted)">主键 (kind, key) 覆盖合并</text>
+  <text x="54" y="249" font-size="10.5" fill="var(--color-muted-2)">generation = generation + 1</text>
+
+  <rect x="42" y="264" width="194" height="54" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="54" y="286" font-size="12" font-weight="600" fill="var(--color-ink)">outbox 回执表</text>
+  <text x="54" y="304" font-size="11" fill="var(--color-muted)">INSERT OR IGNORE 去重</text>
+
+  <text x="42" y="344" font-size="10.5" fill="var(--color-muted)">异常回滚时，副作用与内存回调一起丢弃</text>
+
+  <path d="M254 205 H290" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#txo-arrow)"/>
+  <text x="272" y="195" font-size="10.5" fill="var(--color-muted)" text-anchor="middle">COMMIT</text>
+
+  <rect x="294" y="68" width="212" height="300" rx="18" fill="var(--color-paper)"/>
+  <text x="312" y="92" font-size="12.5" font-weight="600" fill="var(--color-ink)">2. 提交后微任务派发</text>
+
+  <rect x="312" y="114" width="176" height="62" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="324" y="136" font-size="12" font-weight="600" fill="var(--color-ink)">Store.afterCommit</text>
+  <text x="324" y="154" font-size="11" fill="var(--color-muted)">仅做非持久内存收尾</text>
+  <text x="324" y="169" font-size="10.5" fill="var(--color-muted-2)">如 cancelTurn / 刷新健康</text>
+
+  <rect x="312" y="188" width="176" height="82" rx="11" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <text x="324" y="210" font-size="12" font-weight="600" fill="var(--color-ink)">Effects.dispatch()</text>
+  <text x="324" y="228" font-size="11" fill="var(--color-ink-2)">queueMicrotask 提交后触发</text>
+  <text x="324" y="246" font-size="11" fill="var(--color-muted)">抛 Later 延后且不计失败</text>
+  <text x="324" y="261" font-size="10.5" fill="var(--color-muted-2)">relay / notice 严格队头阻塞</text>
+
+  <rect x="312" y="282" width="176" height="68" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="324" y="303" font-size="12" font-weight="600" fill="var(--color-ink)">generation CAS 锁</text>
+  <text x="324" y="321" font-size="11" fill="var(--color-muted)">DELETE/UPDATE 校验 seq</text>
+  <text x="324" y="336" font-size="10.5" fill="var(--color-muted-2)">与 generation，防旧任务删新载荷</text>
+
+  <path d="M506 205 H538" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#txo-arrow)"/>
+
+  <rect x="542" y="68" width="194" height="300" rx="18" fill="var(--color-paper)"/>
+  <text x="560" y="92" font-size="12.5" font-weight="600" fill="var(--color-ink)">3. Outbox 因果保序</text>
+
+  <rect x="560" y="114" width="158" height="86" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="572" y="136" font-size="12" font-weight="600" fill="var(--color-ink)">behind(id, 3) 守卫</text>
+  <text x="572" y="155" font-size="11" fill="var(--color-muted)">查 outbox.pending 索引</text>
+  <text x="572" y="172" font-size="11" fill="var(--color-muted)">同工单同会话若有更早消息</text>
+  <text x="572" y="188" font-size="11" fill="var(--color-muted)">且失败 &lt; 3 次 → 抛 Later</text>
+
+  <path d="M639 200 V222" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#txo-arrow)"/>
+
+  <rect x="560" y="226" width="158" height="124" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="572" y="248" font-size="12" font-weight="600" fill="var(--color-ink)">三类落盘终态</text>
+  <text x="572" y="268" font-size="11" fill="var(--color-ink-2)">sent · 成功投递原会话</text>
+  <text x="572" y="287" font-size="11" fill="var(--color-ink-2)">dropped · channelGone /</text>
+  <text x="572" y="302" font-size="11" fill="var(--color-muted)">channelIgnored，不重发</text>
+  <text x="572" y="322" font-size="10.5" fill="var(--color-muted-2)">前序卡满 3 次后自动放行</text>
+  <text x="572" y="337" font-size="10.5" fill="var(--color-muted-2)">避免整条讨论串永久死锁</text>
+</svg>

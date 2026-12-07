@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" fill="none" font-family="var(--font-sans)">
+  <defs>
+    <marker id="pol-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--color-muted-2)"/>
+    </marker>
+  </defs>
+
+  <text x="16" y="24" font-size="14" font-weight="600" fill="var(--color-ink)">双重授权锁与策略变更：先卡模型回答，再验内核状态</text>
+
+  <rect x="16" y="42" width="150" height="122" rx="14" fill="var(--color-paper)"/>
+  <text x="28" y="64" font-size="11.5" font-weight="600" fill="var(--color-ink)">1. policy.ts 入口转换</text>
+  <text x="28" y="84" font-size="11" fill="var(--color-ink-2)">启用规则须 1 对 1 覆盖</text>
+  <text x="28" y="102" font-size="11" fill="var(--color-ink-2)">direction 必须收敛</text>
+  <text x="28" y="122" font-size="11" fill="var(--color-muted)">非 auto 下推断接受</text>
+  <text x="28" y="138" font-size="11" fill="var(--color-muted)">降级记为 would_accept</text>
+
+  <path d="M166 102 H186" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#pol-arrow)"/>
+
+  <rect x="190" y="42" width="150" height="122" rx="14" fill="var(--color-paper)"/>
+  <circle cx="204" cy="60" r="3" fill="var(--color-blue)"/>
+  <text x="213" y="64" font-size="11.5" font-weight="600" fill="var(--color-ink)">2. Evals.decide 复核</text>
+  <text x="202" y="84" font-size="11" fill="var(--color-ink-2)">核对 policyVersion</text>
+  <text x="202" y="102" font-size="11" fill="var(--color-ink-2)">再次验 admitsInferred</text>
+  <text x="202" y="122" font-size="11" fill="var(--color-muted)">版本漂移或模式关闭</text>
+  <text x="202" y="138" font-size="11" fill="var(--color-muted)">直接拒绝并重入队</text>
+
+  <path d="M340 102 H360" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#pol-arrow)"/>
+
+  <rect x="364" y="42" width="140" height="122" rx="14" fill="var(--color-paper)"/>
+  <text x="376" y="64" font-size="11.5" font-weight="600" fill="var(--color-ink)">3. 不可变 Mandate</text>
+  <text x="376" y="84" font-size="11" fill="var(--color-ink-2)">写死 strength 与 basis</text>
+  <text x="376" y="102" font-size="11" fill="var(--color-ink-2)">followup 显式授权</text>
+  <text x="376" y="120" font-size="11" fill="var(--color-muted)">不重查 allowedSender</text>
+  <text x="376" y="138" font-size="11" fill="var(--color-muted)">唤醒前再过 revalidate</text>
+
+  <rect x="16" y="182" width="488" height="112" rx="14" fill="var(--color-paper)"/>
+  <text x="28" y="204" font-size="11.5" font-weight="600" fill="var(--color-ink)">Policy 修订时 policyChanged() 怎样分流（永不自动停掉进行中工单）</text>
+
+  <rect x="28" y="218" width="146" height="62" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="38" y="238" font-size="11.5" font-weight="600" fill="var(--color-ink)">在途 Eval</text>
+  <text x="38" y="256" font-size="11" fill="var(--color-muted)">记 unavailable</text>
+  <text x="38" y="271" font-size="11" fill="var(--color-muted)">触发器按新版本重开</text>
+
+  <rect x="187" y="218" width="146" height="62" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="197" y="238" font-size="11.5" font-weight="600" fill="var(--color-ink)">受影响开放工单</text>
+  <text x="197" y="256" font-size="11" fill="var(--color-muted)">送 policy-changed 输入</text>
+  <text x="197" y="271" font-size="11" fill="var(--color-muted)">不受影响的不打扰</text>
+
+  <rect x="346" y="218" width="146" height="62" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="356" y="238" font-size="11.5" font-weight="600" fill="var(--color-ink)">已结束工单</text>
+  <text x="356" y="256" font-size="11" fill="var(--color-muted)">当时不推送任何消息</text>
+  <text x="356" y="271" font-size="11" fill="var(--color-muted)">待后续唤醒时再拦截</text>
+</svg>

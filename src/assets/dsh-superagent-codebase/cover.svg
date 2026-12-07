@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" fill="none" font-family="var(--font-sans)">
+  <defs>
+    <marker id="cov-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--color-blue)"/>
+    </marker>
+  </defs>
+  <rect width="460" height="360" rx="28" fill="var(--color-paper)"/>
+  <text x="24" y="36" font-size="18" font-weight="600" fill="var(--color-ink)">与常见 Agent 框架的 4 处核心分歧</text>
+  <text x="24" y="56" font-size="12" fill="var(--color-muted)">不靠提示词赌合规，把确定性、收敛与人类注意力写进底座</text>
+
+  <text x="24" y="82" font-size="11.5" font-weight="600" fill="var(--color-muted)">常见多 Agent 编排</text>
+  <text x="234" y="82" font-size="11.5" font-weight="600" fill="var(--color-blue)">DeepSeek Super-agent</text>
+
+  <!-- Row 1 -->
+  <rect x="20" y="94" width="188" height="52" rx="12" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="32" y="112" font-size="10.5" fill="var(--color-muted-2)">状态推进</text>
+  <text x="32" y="132" font-size="11.5" fill="var(--color-muted)">并发改状态，阶段写死字段</text>
+  <path d="M210 120 H226" stroke="var(--color-blue)" stroke-width="1.5" stroke-dasharray="3 3" data-hero-dash="" marker-end="url(#cov-arrow)"/>
+  <rect x="232" y="94" width="208" height="52" rx="12" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <circle cx="245" cy="109" r="3" fill="var(--color-blue)"/>
+  <text x="254" y="112" font-size="11" font-weight="600" fill="var(--color-ink)">确定性单线程内核</text>
+  <text x="244" y="132" font-size="11.5" font-weight="500" fill="var(--color-ink-2)">零 I/O 事务推演，8 级实时计算</text>
+
+  <!-- Row 2 -->
+  <rect x="20" y="154" width="188" height="52" rx="12" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="32" y="172" font-size="10.5" fill="var(--color-muted-2)">事件与外发</text>
+  <text x="32" y="192" font-size="11.5" fill="var(--color-muted)">事务里直发消息，难追丢重</text>
+  <path d="M210 180 H226" stroke="var(--color-blue)" stroke-width="1.5" stroke-dasharray="3 3" data-hero-dash="" marker-end="url(#cov-arrow)"/>
+  <rect x="232" y="154" width="208" height="52" rx="12" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <circle cx="245" cy="169" r="3" fill="var(--color-blue)"/>
+  <text x="254" y="172" font-size="11" font-weight="600" fill="var(--color-ink)">单文件 SQLite 发件箱</text>
+  <text x="244" y="192" font-size="11.5" font-weight="500" fill="var(--color-ink-2)">先落盘再派发，代际锁防覆盖</text>
+
+  <!-- Row 3 -->
+  <rect x="20" y="214" width="188" height="52" rx="12" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="32" y="232" font-size="10.5" fill="var(--color-muted-2)">交接与缓存</text>
+  <text x="32" y="252" font-size="11.5" fill="var(--color-muted)">发出即算送达，前缀易失效</text>
+  <path d="M210 240 H226" stroke="var(--color-blue)" stroke-width="1.5" stroke-dasharray="3 3" data-hero-dash="" marker-end="url(#cov-arrow)"/>
+  <rect x="232" y="214" width="208" height="52" rx="12" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <circle cx="245" cy="229" r="3" fill="var(--color-blue)"/>
+  <text x="254" y="232" font-size="11" font-weight="600" fill="var(--color-ink)">注意力与缓存工程</text>
+  <text x="244" y="252" font-size="11.5" font-weight="500" fill="var(--color-ink-2)">日志回溯确认已读，规则挂尾部</text>
+
+  <!-- Row 4 -->
+  <rect x="20" y="274" width="188" height="52" rx="12" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="32" y="292" font-size="10.5" fill="var(--color-muted-2)">行为与质量约束</text>
+  <text x="32" y="312" font-size="11.5" fill="var(--color-muted)">靠提示词口头约束，难防改坏</text>
+  <path d="M210 300 H226" stroke="var(--color-blue)" stroke-width="1.5" stroke-dasharray="3 3" data-hero-dash="" marker-end="url(#cov-arrow)"/>
+  <rect x="232" y="274" width="208" height="52" rx="12" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <circle cx="245" cy="289" r="3" fill="var(--color-blue)"/>
+  <text x="254" y="292" font-size="11" font-weight="600" fill="var(--color-ink)">硬编码鉴权 + 契约测试</text>
+  <text x="244" y="312" font-size="11.5" font-weight="500" fill="var(--color-ink-2)">代码锁死权限，65 个测试守边界</text>
+
+  <text x="24" y="346" font-size="11" fill="var(--color-muted)">核心思路：控制权归确定性底座，大模型只在边界内决策与执行。</text>
+</svg>

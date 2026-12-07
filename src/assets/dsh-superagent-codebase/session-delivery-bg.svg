@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" fill="none" font-family="var(--font-sans)">
+  <defs>
+    <marker id="ses-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--color-muted-2)"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="28" font-size="17" font-weight="600" fill="var(--color-ink)">DshExecutor 的投递确认与非对称 30 分钟后台策略</text>
+  <text x="24" y="48" font-size="12" fill="var(--color-muted)">上半区追踪消息怎样才算“模型已读”；下半区分清普通空闲与交给人时的截然不同收尾。</text>
+
+  <rect x="24" y="66" width="712" height="126" rx="18" fill="var(--color-paper)"/>
+  <text x="42" y="90" font-size="12" font-weight="600" fill="var(--color-muted)">AgentDelivery 幂等投递与确认链（按 512 条分页校验历史 + 活跃 inbox）</text>
+
+  <rect x="42" y="106" width="158" height="68" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="52" y="128" font-size="12" font-weight="600" fill="var(--color-ink)">三种 DSH 投递模式</text>
+  <text x="52" y="146" font-size="11" fill="var(--color-muted)">queue 回合 · steer 单步</text>
+  <text x="52" y="162" font-size="11" fill="var(--color-muted)">inject 静默写历史不唤醒</text>
+
+  <path d="M200 140 H226" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#ses-arrow)"/>
+
+  <rect x="230" y="106" width="152" height="68" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="242" y="128" font-size="12" font-weight="600" fill="var(--color-ink)">inputsDelivered</text>
+  <text x="242" y="146" font-size="11" fill="var(--color-muted)">已写入 Agent 收件箱</text>
+  <text x="242" y="162" font-size="11" fill="var(--color-muted)">仍未进入模型历史</text>
+
+  <path d="M382 140 H414" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#ses-arrow)"/>
+
+  <rect x="418" y="106" width="154" height="68" rx="11" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <circle cx="432" cy="124" r="3" fill="var(--color-blue)"/>
+  <text x="442" y="128" font-size="12" font-weight="600" fill="var(--color-ink)">inputsRead 确认</text>
+  <text x="430" y="146" font-size="11" fill="var(--color-ink-2)">等到 user/message 事件</text>
+  <text x="430" y="162" font-size="11" fill="var(--color-muted)">仅 claimed 后取消的不算读</text>
+
+  <path d="M572 140 H604" stroke="var(--color-muted-2)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#ses-arrow)"/>
+
+  <rect x="608" y="106" width="110" height="68" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="618" y="128" font-size="12" font-weight="600" fill="var(--color-ink)">重启 / 重试</text>
+  <text x="618" y="146" font-size="11" fill="var(--color-muted)">未确认输入</text>
+  <text x="618" y="162" font-size="11" fill="var(--color-muted)">自动退回重投</text>
+
+  <rect x="24" y="210" width="346" height="170" rx="18" fill="var(--color-paper)"/>
+  <text x="42" y="236" font-size="12.5" font-weight="600" fill="var(--color-ink)">分支 A · 普通轮次 idle（占槽等待 30 分钟）</text>
+  <text x="42" y="256" font-size="11" fill="var(--color-muted)">untilQuiet() 持续监听子进程与子 Agent</text>
+
+  <rect x="42" y="272" width="148" height="90" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="54" y="294" font-size="12" font-weight="600" fill="var(--color-ink)">Shell 后台作业</text>
+  <text x="54" y="314" font-size="11" fill="var(--color-ink-2)">满 30 分钟先 wait 10s</text>
+  <text x="54" y="331" font-size="11" fill="var(--color-ink-2)">再 kill 并静默注入通知</text>
+  <text x="54" y="348" font-size="10.5" fill="var(--color-muted)">防止 kill 瞬间二次唤醒</text>
+
+  <rect x="204" y="272" width="148" height="90" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="216" y="294" font-size="12" font-weight="600" fill="var(--color-ink)">Worker 子 Agent</text>
+  <text x="216" y="314" font-size="11" fill="var(--color-ink-2)">满 30 分钟时保持存活</text>
+  <text x="216" y="331" font-size="11" fill="var(--color-ink-2)">只记摘要报 waiting</text>
+  <text x="216" y="348" font-size="10.5" fill="var(--color-muted)">因强行 drain 会唤醒主轮</text>
+
+  <rect x="390" y="210" width="346" height="170" rx="18" fill="var(--color-paper)"/>
+  <circle cx="408" cy="232" r="3.5" fill="var(--color-blue)"/>
+  <text x="418" y="236" font-size="12.5" font-weight="600" fill="var(--color-ink)">分支 B · 交给人处理（立即释放 Worker 槽位）</text>
+  <text x="408" y="256" font-size="11" fill="var(--color-muted)">ready / attention / blocked / failed 触发 handOff()</text>
+
+  <rect x="408" y="272" width="148" height="90" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="420" y="294" font-size="12" font-weight="600" fill="var(--color-ink)">Shell 后台作业</text>
+  <text x="420" y="314" font-size="11" fill="var(--color-ink-2)">移交 left 集合继续跑</text>
+  <text x="420" y="331" font-size="11" fill="var(--color-ink-2)">如供人预览的 dev server</text>
+  <text x="420" y="348" font-size="10.5" fill="var(--color-muted)">不占槽，结束静默 inject</text>
+
+  <rect x="570" y="272" width="148" height="90" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="582" y="294" font-size="12" font-weight="600" fill="var(--color-ink)">Worker 子 Agent</text>
+  <text x="582" y="314" font-size="11" fill="var(--color-ink-2)">立即 stopSubagents()</text>
+  <text x="582" y="331" font-size="11" fill="var(--color-ink-2)">最多等 10s (drain)</text>
+  <text x="582" y="348" font-size="10.5" fill="var(--color-muted)">标记 cancelled 防重复回调</text>
+</svg>

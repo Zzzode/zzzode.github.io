@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" fill="none" font-family="var(--font-sans)">
+  <defs>
+    <marker id="acl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--color-muted-2)"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="28" font-size="17" font-weight="600" fill="var(--color-ink)">Inline 上下文裁剪与 orchestrator_read 的角色权限边界</text>
+  <text x="24" y="48" font-size="12" fill="var(--color-muted)">模型拿到的只是一张预算收紧的摘要卡；翻全文全部走 26 个 URI 分页入口，并按角色强校验 ACL。</text>
+
+  <rect x="24" y="68" width="212" height="290" rx="18" fill="var(--color-paper)"/>
+  <text x="42" y="92" font-size="12" font-weight="600" fill="var(--color-ink)">Inline 推送预算上限</text>
+
+  <rect x="42" y="108" width="176" height="68" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="54" y="129" font-size="12" font-weight="600" fill="var(--color-ink)">Candidate / 报告卡片</text>
+  <text x="54" y="147" font-size="11" fill="var(--color-muted)">主消息 &amp; 报告 ≤ 600 字</text>
+  <text x="54" y="163" font-size="10.5" fill="var(--color-muted-2)">同批预览 160 字 · 最多 8 工单</text>
+
+  <rect x="42" y="186" width="176" height="74" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="54" y="207" font-size="12" font-weight="600" fill="var(--color-ink)">orchestrator_eval 窗口</text>
+  <text x="54" y="225" font-size="11" fill="var(--color-muted)">触发 ≤ 4000 · ±2 邻 ≤ 1200</text>
+  <text x="54" y="241" font-size="10.5" fill="var(--color-muted-2)">窗口内 400 · 窗外 50 字 stub</text>
+  <text x="54" y="253" font-size="10.5" fill="var(--color-muted-2)">首 5 条 + 目标前后各 5 条</text>
+
+  <rect x="42" y="270" width="176" height="72" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="54" y="291" font-size="12" font-weight="600" fill="var(--color-ink)">Worker 派工与输入</text>
+  <text x="54" y="309" font-size="11" fill="var(--color-muted)">单条输入上限 1500 字</text>
+  <text x="54" y="325" font-size="10.5" fill="var(--color-muted-2)">超限才附 read: 指针，不白占窗</text>
+
+  <path d="M236 212 H268" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#acl-arrow)"/>
+
+  <rect x="272" y="68" width="212" height="290" rx="18" fill="var(--color-paper)"/>
+  <circle cx="290" cy="88" r="3.5" fill="var(--color-blue)"/>
+  <text x="300" y="92" font-size="12" font-weight="600" fill="var(--color-ink)">orchestrator_read 路由</text>
+
+  <rect x="290" y="108" width="176" height="106" rx="11" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <text x="302" y="129" font-size="12" font-weight="600" fill="var(--color-ink)">Main 独占 12 类</text>
+  <text x="302" y="148" font-size="11" fill="var(--color-muted)">tickets / triggers / threads</text>
+  <text x="302" y="165" font-size="11" fill="var(--color-muted)">decisions / decision/&lt;id&gt;</text>
+  <text x="302" y="182" font-size="11" fill="var(--color-muted)">settings* / models*</text>
+  <text x="302" y="199" font-size="11" fill="var(--color-muted)">prompts / prompt-preview</text>
+
+  <rect x="290" y="224" width="176" height="118" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="302" y="245" font-size="12" font-weight="600" fill="var(--color-ink)">双角色共享 14 类</text>
+  <text x="302" y="264" font-size="11" fill="var(--color-muted)">ticket/&lt;id&gt;/* (8 种)</text>
+  <text x="302" y="281" font-size="11" fill="var(--color-muted)">thread/&lt;key&gt; · trigger/&lt;id&gt;</text>
+  <text x="302" y="298" font-size="11" fill="var(--color-muted)">prompts/&lt;rev&gt; · feishu/*</text>
+  <text x="302" y="315" font-size="11" fill="var(--color-muted)">github/* (共 26 类 URI)</text>
+  <text x="302" y="332" font-size="10.5" fill="var(--color-muted-2)">文本 4k/8k 字 · 列表 20/50 条</text>
+
+  <path d="M484 212 H516" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#acl-arrow)"/>
+
+  <rect x="520" y="68" width="216" height="290" rx="18" fill="var(--color-paper)"/>
+  <text x="538" y="92" font-size="12" font-weight="600" fill="var(--color-ink)">Worker ACL 裁剪与缓存</text>
+
+  <rect x="538" y="108" width="180" height="84" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="550" y="129" font-size="12" font-weight="600" fill="var(--color-ink)">工单与讨论串隔离</text>
+  <text x="550" y="147" font-size="11" fill="var(--color-ink-2)">仅限本人 ticketId 与已订阅</text>
+  <text x="550" y="164" font-size="11" fill="var(--color-ink-2)">抹除 decision_id / 他单 ID</text>
+  <text x="550" y="180" font-size="10.5" fill="var(--color-muted)">around 邻居再过 readable()</text>
+
+  <rect x="538" y="202" width="180" height="72" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="550" y="223" font-size="12" font-weight="600" fill="var(--color-ink)">历史与提示词权限</text>
+  <text x="550" y="241" font-size="11" fill="var(--color-ink-2)">mayRead() 仅放行运行过版本</text>
+  <text x="550" y="258" font-size="11" fill="var(--color-muted)">transcript 剥离 reasoning 块</text>
+
+  <rect x="538" y="284" width="180" height="58" rx="11" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="550" y="305" font-size="12" font-weight="600" fill="var(--color-ink)">LRU TextCache (4M 字符)</text>
+  <text x="550" y="323" font-size="11" fill="var(--color-muted)">分页快照随进程重启清空</text>
+  <text x="550" y="336" font-size="10.5" fill="var(--color-muted-2)">重启后须从 offset 0 重读</text>
+</svg>

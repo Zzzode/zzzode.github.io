@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" fill="none" font-family="var(--font-sans)">
+  <defs>
+    <marker id="stg-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--color-muted-2)"/>
+    </marker>
+  </defs>
+
+  <text x="16" y="24" font-size="14" font-weight="600" fill="var(--color-ink)">Ticket 没有 status 字段：8 级派生阶段与结单护栏</text>
+
+  <rect x="16" y="42" width="236" height="272" rx="14" fill="var(--color-paper)"/>
+  <text x="28" y="64" font-size="11.5" font-weight="600" fill="var(--color-muted)">ticketStage() 自上而下命中即停</text>
+
+  <rect x="28" y="76" width="212" height="26" rx="7" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <text x="38" y="93" font-size="11.5" fill="var(--color-ink)">1. ticket.ended → <tspan font-weight="600">ended</tspan></text>
+
+  <rect x="28" y="106" width="212" height="26" rx="7" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="38" y="123" font-size="11.5" fill="var(--color-ink)">2. delivery 错误 → <tspan font-weight="600">person/delivery</tspan></text>
+
+  <rect x="28" y="136" width="212" height="26" rx="7" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="38" y="153" font-size="11.5" fill="var(--color-ink)">3. attention 提问 → <tspan font-weight="600">person/answer</tspan></text>
+
+  <rect x="28" y="166" width="212" height="26" rx="7" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="38" y="183" font-size="11.5" fill="var(--color-ink)">4. report = ready → <tspan font-weight="600">person/review</tspan></text>
+
+  <rect x="28" y="196" width="212" height="26" rx="7" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="38" y="213" font-size="11.5" fill="var(--color-ink)">5. waitsForPerson → <tspan font-weight="600">受阻/失败</tspan></text>
+
+  <rect x="28" y="226" width="212" height="26" rx="7" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="38" y="243" font-size="11.5" fill="var(--color-ink)">6. pending → <tspan font-weight="600">working/queued</tspan></text>
+
+  <rect x="28" y="256" width="212" height="48" rx="7" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="38" y="274" font-size="11.5" fill="var(--color-ink)">7. report=waiting 或 ended → <tspan font-weight="600">idle</tspan></text>
+  <text x="38" y="293" font-size="11.5" fill="var(--color-muted)">8. 其余默认 → working</text>
+
+  <rect x="268" y="42" width="236" height="128" rx="14" fill="var(--color-paper)"/>
+  <circle cx="282" cy="60" r="3" fill="var(--color-blue)"/>
+  <text x="291" y="64" font-size="11.5" font-weight="600" fill="var(--color-ink)">threadClosed 结单护栏</text>
+  <rect x="280" y="76" width="212" height="40" rx="8" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="290" y="93" font-size="11" fill="var(--color-ink-2)">有 own=true 的 PR 就只看 own PR</text>
+  <text x="290" y="109" font-size="10.5" fill="var(--color-muted)">全部关闭且 !unfinished() 才结单</text>
+  <rect x="280" y="122" width="212" height="38" rx="8" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="290" y="139" font-size="11" fill="var(--color-ink-2)">有未读或刚恢复则继续等 ready</text>
+  <text x="290" y="153" font-size="10.5" fill="var(--color-muted)">ended.by = human 永久不可恢复</text>
+
+  <rect x="268" y="186" width="236" height="128" rx="14" fill="var(--color-paper)"/>
+  <text x="280" y="208" font-size="11.5" font-weight="600" fill="var(--color-ink)">letGo() 结单清理与退回</text>
+  <rect x="280" y="220" width="212" height="40" rx="8" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="290" y="237" font-size="11" fill="var(--color-ink-2)">保留 thread.subscriptions 不删</text>
+  <text x="290" y="253" font-size="10.5" fill="var(--color-muted)">非停机工单可被新人类消息唤醒</text>
+  <rect x="280" y="266" width="212" height="38" rx="8" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="290" y="283" font-size="11" fill="var(--color-ink-2)">未读追问 (readAt &lt; until) 退 Eval</text>
+  <text x="290" y="297" font-size="10.5" fill="var(--color-muted)">停机触发消息本身不会自动重评</text>
+
+  <path d="M252 89 H276" stroke="var(--color-muted-2)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#stg-arrow)"/>
+  <path d="M386 170 V182" stroke="var(--color-muted-2)" stroke-width="1.3" marker-end="url(#stg-arrow)"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" fill="none" font-family="var(--font-sans)">
+  <defs>
+    <marker id="evl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--color-muted-2)"/>
+    </marker>
+  </defs>
+
+  <text x="16" y="24" font-size="14" font-weight="600" fill="var(--color-ink)">线程级单活跃 Eval：混合批次、送达起表与暂停顺延</text>
+
+  <rect x="16" y="42" width="144" height="114" rx="14" fill="var(--color-paper)"/>
+  <text x="28" y="64" font-size="11.5" font-weight="600" fill="var(--color-ink)">thread.pending</text>
+  <rect x="28" y="76" width="120" height="28" rx="7" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="36" y="94" font-size="11" fill="var(--color-ink-2)">显式请求 (最强)</text>
+  <rect x="28" y="110" width="120" height="34" rx="7" fill="var(--color-white)" stroke="var(--color-line-soft)" stroke-dasharray="3 3"/>
+  <text x="36" y="126" font-size="11" fill="var(--color-muted)">同批不可准入消息</text>
+  <text x="36" y="139" font-size="10.5" fill="var(--color-muted-2)">作为上下文保留</text>
+
+  <path d="M160 98 H180" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#evl-arrow)"/>
+
+  <rect x="184" y="42" width="156" height="114" rx="14" fill="var(--color-paper)"/>
+  <circle cx="198" cy="60" r="3" fill="var(--color-blue)"/>
+  <text x="207" y="64" font-size="11.5" font-weight="600" fill="var(--color-ink)">thread.evaluating</text>
+  <text x="196" y="84" font-size="11" fill="var(--color-ink-2)">每条 Thread 至多 1 个</text>
+  <text x="196" y="102" font-size="11" fill="var(--color-ink-2)">未送达主会话前不超时</text>
+  <text x="196" y="122" font-size="11" fill="var(--color-muted)">candidateDelivered 才</text>
+  <text x="196" y="138" font-size="11" fill="var(--color-muted)">写入 delivered 起算 120s</text>
+
+  <path d="M340 98 H360" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#evl-arrow)"/>
+
+  <rect x="364" y="42" width="140" height="114" rx="14" fill="var(--color-paper)"/>
+  <text x="376" y="64" font-size="11.5" font-weight="600" fill="var(--color-ink)">暂停冻结时间窗</text>
+  <text x="376" y="86" font-size="11" fill="var(--color-ink-2)">paused 记 pausedAt</text>
+  <text x="376" y="106" font-size="11" fill="var(--color-ink-2)">恢复 deadline 顺延</text>
+  <text x="376" y="126" font-size="11" font-family="var(--font-mono)" fill="var(--color-muted)">+(now - pausedAt)</text>
+
+  <rect x="16" y="176" width="488" height="118" rx="14" fill="var(--color-paper)"/>
+  <text x="28" y="198" font-size="11.5" font-weight="600" fill="var(--color-ink)">超时重试上限 REQUEUES = 2（无内部退避，下轮 pass 重开）</text>
+
+  <rect x="28" y="212" width="140" height="66" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="38" y="232" font-size="11.5" font-weight="600" fill="var(--color-ink)">第 1 / 2 次超时</text>
+  <text x="38" y="250" font-size="11" fill="var(--color-muted)">expired 记 1 或 2</text>
+  <text x="38" y="266" font-size="11" fill="var(--color-muted)">触发器插回 pending 头</text>
+
+  <path d="M168 245 H184" stroke="var(--color-muted-2)" stroke-width="1.5" marker-end="url(#evl-arrow)"/>
+
+  <rect x="188" y="212" width="154" height="66" rx="10" fill="var(--color-white)" stroke="var(--color-line)"/>
+  <text x="198" y="232" font-size="11.5" font-weight="600" fill="var(--color-ink)">第 3 次超时</text>
+  <text x="198" y="250" font-size="11" fill="var(--color-muted)">expired &gt; 2 停重排</text>
+  <text x="198" y="266" font-size="11" fill="var(--color-muted)">写 unavailable(timeout)</text>
+
+  <path d="M342 245 H354" stroke="var(--color-muted-2)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#evl-arrow)"/>
+
+  <rect x="358" y="212" width="134" height="66" rx="10" fill="var(--color-white)" stroke="var(--color-line-soft)"/>
+  <text x="368" y="232" font-size="11.5" font-weight="600" fill="var(--color-ink)">直接路由旁路</text>
+  <text x="368" y="250" font-size="11" fill="var(--color-muted)">attach / stop 走直评</text>
+  <text x="368" y="266" font-size="11" fill="var(--color-muted)">不打断活跃 Eval</text>
+</svg>
