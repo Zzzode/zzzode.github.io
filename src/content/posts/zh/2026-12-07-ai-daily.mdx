@@ -1,0 +1,937 @@
+---
+{
+  "title": "AI 日报｜Meta 公开模型研发评测，摩尔线程披露两万卡交付",
+  "date": "2026-12-07T02:12:02.964Z",
+  "excerpt": "Meta 用长程任务检验智能体能否交付训练和服务成果。摩尔线程披露一笔两万卡订单交付，Anything 公布原有应用的停服与迁移期限。",
+  "tags": [
+    "AI 日报"
+  ],
+  "kind": "distilled",
+  "channel": "daily",
+  "sources": [
+    {
+      "title": "GitHub 公开事件记录",
+      "url": "https://api.github.com/repos/facebookresearch/Mini-Frontier-Lab/events?per_page=100",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T03:13:06Z",
+        "basis": "GitHub Events API PublicEvent timestamp. Main-branch CreateEvent followed at 03:16:38Z.",
+        "sourceUrls": [
+          "https://api.github.com/repos/facebookresearch/Mini-Frontier-Lab/events?per_page=100"
+        ]
+      },
+      "retrievedAt": "2026-12-07T01:58:03Z"
+    },
+    {
+      "title": "Meta 项目仓库",
+      "url": "https://github.com/facebookresearch/Mini-Frontier-Lab",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T03:13:06Z",
+        "basis": "GitHub Events API PublicEvent timestamp. Main-branch CreateEvent followed at 03:16:38Z.",
+        "sourceUrls": [
+          "https://api.github.com/repos/facebookresearch/Mini-Frontier-Lab/events?per_page=100"
+        ]
+      },
+      "retrievedAt": "2026-12-07T01:58:03Z"
+    },
+    {
+      "title": "每日经济新闻：摩尔线程单集群交付",
+      "url": "https://m.nbd.com.cn/articles/2026-12-06/4671159.html",
+      "publication": {
+        "precision": "interval",
+        "earliest": "2026-12-06T10:14:00Z",
+        "latest": "2026-12-06T10:14:59.999Z",
+        "basis": "每经实际读取到的移动正文刊发时间，北京时间 18:14。",
+        "sourceUrls": [
+          "https://m.nbd.com.cn/articles/2026-12-06/4671159.html"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:03:54Z"
+    },
+    {
+      "title": "摩尔线程自愿性披露公告原文（新浪财经载）",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743878&stockid=688795",
+      "publication": {
+        "precision": "date",
+        "value": "2026-12-07",
+        "basis": "发行人文件落款日期，与此前一日晚同期披露报道分开记录。",
+        "sourceUrls": [
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743878&stockid=688795"
+        ],
+        "timeZone": "Asia/Shanghai"
+      },
+      "retrievedAt": "2026-12-07T02:00:34Z"
+    },
+    {
+      "title": "路透社报道（经 Hindustan Times）",
+      "url": "https://www.hindustantimes.com/world-news/us-news/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-101796586858329.html",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-07T01:24:17+05:30",
+        "basis": "Publisher first-publication metadata with explicit offset.",
+        "sourceUrls": [
+          "https://www.hindustantimes.com/world-news/us-news/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-101796586858329.html"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:07:17.241267Z"
+    },
+    {
+      "title": "Axios 独立报道",
+      "url": "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models",
+      "publication": {
+        "precision": "date",
+        "value": "2026-12-06",
+        "basis": "Publisher calendar date, with no reliable publication hour.",
+        "sourceUrls": [
+          "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:06:59Z"
+    },
+    {
+      "title": "IT之家转述检查结果",
+      "url": "https://www.ithome.com/1/037/692.htm",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T15:39:29+08:00",
+        "basis": "IT之家页面的发布时间为北京时间 15:39:29，记录该报道发布，并非公众号原文的首发时刻。",
+        "sourceUrls": [
+          "https://www.ithome.com/1/037/692.htm"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:42Z"
+    },
+    {
+      "title": "财联社快讯经新浪财经分发",
+      "url": "https://cj.sina.com.cn/articles/view/2868676035/aafc85c3020020c59",
+      "publication": {
+        "precision": "interval",
+        "earliest": "2026-12-06T04:15:00Z",
+        "latest": "2026-12-06T04:15:59.999Z",
+        "basis": "新浪财经的财联社分发页显示北京时间 12:15。",
+        "sourceUrls": [
+          "https://cj.sina.com.cn/articles/view/2868676035/aafc85c3020020c59"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:42Z"
+    },
+    {
+      "title": "TechCrunch 停服报道",
+      "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+      "publication": {
+        "precision": "interval",
+        "earliest": "2026-12-06T13:42:00-08:00",
+        "latest": "2026-12-06T13:42:59.999-08:00",
+        "sourceUrls": [
+          "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+        ],
+        "basis": "TechCrunch displays Dec 6 1:42 PM PST; this anchors the public reporting, rather than the issuer notice’s original timestamp."
+      },
+      "retrievedAt": "2026-12-07T02:01:23Z"
+    },
+    {
+      "title": "《电讯报》经 AOL 刊载",
+      "url": "https://www.aol.com/articles/trump-crackdown-chinese-ai-puts-070000000.html",
+      "publication": {
+        "precision": "interval",
+        "earliest": "2026-12-06T07:00:00Z",
+        "latest": "2026-12-06T07:00:59.999Z",
+        "basis": "AOL 所载《电讯报》原始独家报道显示 07:00 UTC，精确到分钟。",
+        "sourceUrls": [
+          "https://www.aol.com/articles/trump-crackdown-chinese-ai-puts-070000000.html"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:34Z"
+    },
+    {
+      "title": "Nscale S-1/A（SEC）",
+      "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+      "publication": {
+        "precision": "date",
+        "value": "2026-11-12",
+        "basis": "SEC 文件封面列明申报日。",
+        "sourceUrls": [
+          "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"
+        ],
+        "timeZone": "America/New_York"
+      },
+      "retrievedAt": "2026-12-07T02:00:34Z"
+    },
+    {
+      "title": "The Verge 转述彭博社报道",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T19:11:59Z",
+        "basis": "Publisher datePublished with UTC offset.",
+        "sourceUrls": [
+          "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:29Z"
+    },
+    {
+      "title": "《卫报》采访跟进",
+      "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
+      "publication": {
+        "precision": "interval",
+        "earliest": "2026-12-06T10:28:00Z",
+        "latest": "2026-12-06T10:28:59.999Z",
+        "basis": "《卫报》标出当地展示时间 05:28 EST，换算为 10:28 UTC，记录采访的同期报道。",
+        "sourceUrls": [
+          "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:34Z"
+    },
+    {
+      "title": "BBC 报道在 AOL 的分发",
+      "url": "https://www.aol.com/articles/business-secretary-warns-against-laws-111446000.html",
+      "publication": {
+        "precision": "interval",
+        "earliest": "2026-12-06T11:45:00Z",
+        "latest": "2026-12-06T11:45:59.999Z",
+        "basis": "AOL 标注 BBC 稿更新时间 11:45 UTC（更新时间）。",
+        "sourceUrls": [
+          "https://www.aol.com/articles/business-secretary-warns-against-laws-111446000.html"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:42Z"
+    },
+    {
+      "title": "《卫报》卖家采访",
+      "url": "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T08:00:50.000Z",
+        "basis": "The publisher exposes explicit-offset article:published_time metadata.",
+        "sourceUrls": [
+          "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:01:26.692421+00:00"
+    },
+    {
+      "title": "RuntimeWire：腾讯加入 OpenClaw 基金会捐赠方",
+      "url": "https://runtimewire.com/article/tencent-openclaw-foundation-donor-clawhub-security",
+      "publication": {
+        "precision": "interval",
+        "earliest": "2026-12-06T02:40:00Z",
+        "latest": "2026-12-06T02:40:59.999Z",
+        "basis": "RuntimeWire 显示 12 月 5 日 20:40 CT（当日标准时间 UTC−06:00），文章同时记录深圳 ClawCon 的宣布，时间记录该报道发布。",
+        "sourceUrls": [
+          "https://runtimewire.com/article/tencent-openclaw-foundation-donor-clawhub-security"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:34Z"
+    },
+    {
+      "title": "OpenClaw 基金会与腾讯深化合作的公告",
+      "url": "https://openclaw.ai/blog/tencent-openclaw-foundation-partnership/",
+      "publication": {
+        "precision": "date",
+        "value": "2026-12-06",
+        "basis": "基金会博文日期，只记录日期。",
+        "sourceUrls": [
+          "https://openclaw.ai/blog/tencent-openclaw-foundation-partnership/"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:42Z"
+    },
+    {
+      "title": "每日经济新闻：快意电梯拟收购江木智能 60% 股权",
+      "url": "https://m.nbd.com.cn/articles/2026-12-06/4671148.html",
+      "publication": {
+        "precision": "interval",
+        "earliest": "2026-12-06T09:52:00Z",
+        "latest": "2026-12-06T09:52:59.999Z",
+        "basis": "每日经济新闻同期报道北京时间 12 月 6 日 17:52；记录公开披露报道，不是 12 月 4 日签约。",
+        "sourceUrls": [
+          "https://m.nbd.com.cn/articles/2026-12-06/4671148.html"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:00:42Z"
+    },
+    {
+      "title": "快意电梯发行人公告正文（新浪财经原文转载）",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743859&stockid=002774",
+      "publication": {
+        "precision": "date",
+        "value": "2026-12-07",
+        "basis": "公司公告文件日期，不视为首次网上公示时刻。",
+        "sourceUrls": [
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743859&stockid=002774"
+        ],
+        "timeZone": "Asia/Shanghai"
+      },
+      "retrievedAt": "2026-12-07T02:03:44Z"
+    },
+    {
+      "title": "《福布斯》仓库作业报道",
+      "url": "https://www.forbes.com/sites/simonemelvin/2026/12/06/inside-this-logistics-unicorns-plan-to-transform-into-an-ai-powerhouse/",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T06:30:00-05:00",
+        "basis": "Visible 06:30am EST and matching structured page data 2026-12-06T06:30:00.000-05:00 / 11:30:00Z.",
+        "sourceUrls": [
+          "https://www.forbes.com/sites/simonemelvin/2026/12/06/inside-this-logistics-unicorns-plan-to-transform-into-an-ai-powerhouse/"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:06:34.696063+00:00"
+    },
+    {
+      "title": "每日经济新闻 MiniMax 伙伴日现场报道",
+      "url": "https://www.nbd.com.cn/articles/2026-12-06/4671104.html",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T07:18:47Z",
+        "basis": "Publisher visible 15:18:47 on Chinese edition; Phoenix syndication copies this exact timestamp with +08:00 metadata.",
+        "sourceUrls": [
+          "https://www.nbd.com.cn/articles/2026-12-06/4671104.html"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:01:06Z"
+    },
+    {
+      "title": "财联社 MiniMax 伙伴日报道",
+      "url": "https://m.cls.cn/detail/2554170",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T14:24:58Z",
+        "basis": "Publisher embedded Unix ctime.",
+        "sourceUrls": [
+          "https://m.cls.cn/detail/2554170"
+        ]
+      },
+      "retrievedAt": "2026-12-07T01:59:10Z"
+    },
+    {
+      "title": "Qwen Code CLI 发布记录",
+      "url": "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/v0.29.5",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T15:11:43Z",
+        "basis": "GitHub release published_at.",
+        "sourceUrls": [
+          "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/v0.29.5"
+        ]
+      },
+      "retrievedAt": "2026-12-07T01:58:38Z"
+    },
+    {
+      "title": "Qwen Code 桌面版发布记录",
+      "url": "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/desktop-v0.29.5",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T15:40:03Z",
+        "basis": "GitHub release published_at.",
+        "sourceUrls": [
+          "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/desktop-v0.29.5"
+        ]
+      },
+      "retrievedAt": "2026-12-07T01:58:38Z"
+    },
+    {
+      "title": "Vercel Labs 发布元数据",
+      "url": "https://api.github.com/repos/vercel-labs/tui/releases/tags/v0.3.0",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-07T01:50:57Z",
+        "sourceUrls": [
+          "https://api.github.com/repos/vercel-labs/tui/releases/tags/v0.3.0"
+        ],
+        "basis": "Public GitHub release API published_at for v0.3.0."
+      },
+      "retrievedAt": "2026-12-07T02:00:44Z"
+    },
+    {
+      "title": "Vercel Labs tui release v0.3.0",
+      "url": "https://github.com/vercel-labs/tui/releases/tag/v0.3.0",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-07T01:50:57Z",
+        "sourceUrls": [
+          "https://api.github.com/repos/vercel-labs/tui/releases/tags/v0.3.0"
+        ],
+        "basis": "Public GitHub release API published_at for v0.3.0."
+      },
+      "retrievedAt": "2026-12-07T02:01:23Z"
+    },
+    {
+      "title": "MiniMax Code npm 版本记录",
+      "url": "https://registry.npmjs.org/@minimax-ai%2fcode",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T04:09:46.166Z",
+        "basis": "Scoped npm packument time['0.8.4'].",
+        "sourceUrls": [
+          "https://registry.npmjs.org/@minimax-ai%2fcode"
+        ]
+      },
+      "retrievedAt": "2026-12-07T01:58:03Z"
+    },
+    {
+      "title": "MiniMax Code 0.8.4 packaged changelog",
+      "url": "https://unpkg.com/@minimax-ai/code@0.8.4/CHANGELOG.md",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T04:09:46.166Z",
+        "basis": "Scoped npm packument time['0.8.4'].",
+        "sourceUrls": [
+          "https://registry.npmjs.org/@minimax-ai%2fcode"
+        ]
+      },
+      "retrievedAt": "2026-12-07T01:58:52Z"
+    },
+    {
+      "title": "Cursor 官方更新日志",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "publication": {
+        "precision": "date",
+        "value": "2026-12-07",
+        "basis": "Publisher calendar date, with no reliable publication hour.",
+        "sourceUrls": [
+          "https://cursor.com/changelog/multiplayer-slack"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:07:16.987785Z"
+    },
+    {
+      "title": "Higgsfield product changelog",
+      "url": "https://higgsfield.ai/creator-hub/changelog",
+      "publication": {
+        "precision": "date",
+        "value": "2026-12-05",
+        "basis": "Source exposes a civil date without an established publication timezone or clock.",
+        "sourceUrls": [
+          "https://higgsfield.ai/creator-hub/changelog"
+        ]
+      },
+      "retrievedAt": "2026-12-07T01:59:33.211384+00:00"
+    },
+    {
+      "title": "Higgsfield Arena Methodology",
+      "url": "https://higgsfield.ai/arena/methodology",
+      "publication": {
+        "precision": "date",
+        "value": "2026-12-04",
+        "basis": "Source exposes a civil date without an established publication timezone or clock.",
+        "sourceUrls": [
+          "https://higgsfield.ai/arena/methodology"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:01:26.257692+00:00"
+    },
+    {
+      "title": "Mini-Frontier-Lab technical report PDF",
+      "url": "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf"
+    },
+    {
+      "title": "SEC Exhibit 10.22 冰岛借款协议",
+      "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-ex10_22.htm"
+    },
+    {
+      "title": "Etsy terms of use, Section 5(B)",
+      "url": "https://www.etsy.com/legal/terms-of-use"
+    },
+    {
+      "title": "Anything | Anything is closing",
+      "url": "https://www.anything.com/docs/closure"
+    },
+    {
+      "title": "Qwen Code v0.29.5 官方发行说明",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T15:11:43Z",
+        "basis": "GitHub public release HTML time element.",
+        "sourceUrls": [
+          "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:05:49Z"
+    },
+    {
+      "title": "Qwen Code Desktop v0.29.5 官方发行说明",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
+      "publication": {
+        "precision": "instant",
+        "value": "2026-12-06T15:40:03Z",
+        "basis": "GitHub public release HTML time element.",
+        "sourceUrls": [
+          "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5"
+        ]
+      },
+      "retrievedAt": "2026-12-07T02:06:27Z"
+    }
+  ],
+  "daily": {
+    "issueDate": "2026-12-07",
+    "timeZone": "Asia/Shanghai",
+    "windowStart": "2026-12-06T02:00:00Z",
+    "cutoff": "2026-12-07T02:00:00Z",
+    "items": [
+      {
+        "candidateId": "research-mfl",
+        "title": "Meta 公开 Mini-Frontier-Lab，用 29 项任务评测智能体",
+        "summary": "任务涵盖大模型训练和服务，另有一套五阶段练习，从随机权重起步训练聊天助手。技术报告中，达到 Frontier 标准的最高比例为 58 次运行中 2 次。",
+        "category": "research",
+        "releaseStatus": "research",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-06T03:13:06Z",
+          "basis": "GitHub Events API PublicEvent timestamp. Main-branch CreateEvent followed at 03:16:38Z.",
+          "sourceUrls": [
+            "https://api.github.com/repos/facebookresearch/Mini-Frontier-Lab/events?per_page=100"
+          ]
+        },
+        "sourceUrls": [
+          "https://api.github.com/repos/facebookresearch/Mini-Frontier-Lab/events?per_page=100",
+          "https://github.com/facebookresearch/Mini-Frontier-Lab"
+        ]
+      },
+      {
+        "candidateId": "fund-moore-20k",
+        "title": "摩尔线程披露 2 万张 MTT S5000 已交付",
+        "summary": "公司称，这笔订单用于同一客户的智算集群。客户反馈已完成上架和点亮，后续计划用于大模型训练和推理。公司没有公布实训吞吐量或持续运行结果。",
+        "category": "products",
+        "releaseStatus": "announced",
+        "eventEvidence": {
+          "precision": "interval",
+          "earliest": "2026-12-06T10:14:00Z",
+          "latest": "2026-12-06T10:14:59.999Z",
+          "basis": "每经实际读取到的移动正文刊发时间，北京时间 18:14。",
+          "sourceUrls": [
+            "https://m.nbd.com.cn/articles/2026-12-06/4671159.html"
+          ]
+        },
+        "sourceUrls": [
+          "https://m.nbd.com.cn/articles/2026-12-06/4671159.html",
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743878&stockid=688795"
+        ]
+      },
+      {
+        "candidateId": "own-nsa",
+        "title": "路透社称美国国家安全局考虑限制 AI 密码学研究",
+        "summary": "知情人士称，拟议措施涉及敏感研究的安全许可和重大结果的事先审阅。路透社还披露谷歌已按要求暂停这类敏感工作。报道未能确认方案会否成为正式要求。",
+        "category": "governance",
+        "releaseStatus": "reported",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-07T01:24:17+05:30",
+          "basis": "Publisher first-publication metadata with explicit offset.",
+          "sourceUrls": [
+            "https://www.hindustantimes.com/world-news/us-news/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-101796586858329.html"
+          ]
+        },
+        "sourceUrls": [
+          "https://www.hindustantimes.com/world-news/us-news/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-101796586858329.html",
+          "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models"
+        ]
+      },
+      {
+        "candidateId": "fund-china-model-safety-inspection",
+        "title": "公安部网安部门通报训练数据安全检查结果",
+        "summary": "据公开报道，受检企业中超过六成在训练数据来源、标注或使用环节存在问题。通报还涉及调用已备案基础模型、面向公众提供服务的应用应承担的安全责任。",
+        "category": "governance",
+        "releaseStatus": "reported",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-06T15:39:29+08:00",
+          "basis": "IT之家页面的发布时间为北京时间 15:39:29，记录该报道发布，并非公众号原文的首发时刻。",
+          "sourceUrls": [
+            "https://www.ithome.com/1/037/692.htm"
+          ]
+        },
+        "sourceUrls": [
+          "https://www.ithome.com/1/037/692.htm",
+          "https://cj.sina.com.cn/articles/view/2868676035/aafc85c3020020c59"
+        ]
+      },
+      {
+        "candidateId": "rev-anything-closure",
+        "title": "Anything 的应用生成平台以三步停服",
+        "summary": "12 月 11 日关闭编辑器，2027 年 1 月 4 日停止托管，3 月 4 日起未迁移或导出的项目数据将被删除。新用户注册已经关闭。",
+        "category": "products",
+        "releaseStatus": "reported",
+        "eventEvidence": {
+          "precision": "interval",
+          "earliest": "2026-12-06T13:42:00-08:00",
+          "latest": "2026-12-06T13:42:59.999-08:00",
+          "sourceUrls": [
+            "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+          ],
+          "basis": "TechCrunch displays Dec 6 1:42 PM PST; this anchors the public reporting, rather than the issuer notice’s original timestamp."
+        },
+        "sourceUrls": [
+          "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+        ]
+      },
+      {
+        "candidateId": "fund-nscale-exposure",
+        "title": "《每日电讯报》报道 Nscale 冰岛融资的客户风险",
+        "summary": "SEC 文件证实既有 GPU 融资最多承诺 3.319 亿美元，协议也列有与出口管制相关的更换客户和加速偿付条款。字节跳动与客户的关联及部分还款来自该报。尚无公开材料确认贷款已被要求提前偿付。",
+        "category": "business",
+        "releaseStatus": "reported",
+        "eventEvidence": {
+          "precision": "interval",
+          "earliest": "2026-12-06T07:00:00Z",
+          "latest": "2026-12-06T07:00:59.999Z",
+          "basis": "AOL 所载《电讯报》原始独家报道显示 07:00 UTC，精确到分钟。",
+          "sourceUrls": [
+            "https://www.aol.com/articles/trump-crackdown-chinese-ai-puts-070000000.html"
+          ]
+        },
+        "sourceUrls": [
+          "https://www.aol.com/articles/trump-crackdown-chinese-ai-puts-070000000.html",
+          "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"
+        ]
+      },
+      {
+        "candidateId": "product-apple-agent-store",
+        "title": "报道称苹果讨论过为第三方智能体设立专门分发渠道",
+        "summary": "The Verge 转述彭博社记者 Mark Gurman 的报道。讨论所涉方案和上线时间均未公布。",
+        "category": "agents",
+        "releaseStatus": "reported",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-06T19:11:59Z",
+          "basis": "The Verge 在窗口内对 Gurman 原报道的发稿时刻；不是苹果讨论的日期。",
+          "sourceUrls": [
+            "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+          ]
+        },
+        "sourceUrls": [
+          "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+        ]
+      },
+      {
+        "candidateId": "fund-uk-frontier-law",
+        "title": "英国商务大臣在采访中反对单方面立法限制前沿 AI",
+        "summary": "Jonathan Reynolds 担心单边行动影响英国取得前沿模型，倾向国际合作处理风险。这是部长受访表态。",
+        "category": "governance",
+        "releaseStatus": "reported",
+        "eventEvidence": {
+          "precision": "interval",
+          "earliest": "2026-12-06T10:28:00Z",
+          "latest": "2026-12-06T10:28:59.999Z",
+          "basis": "《卫报》标出当地展示时间 05:28 EST，换算为 10:28 UTC，记录采访的同期报道。",
+          "sourceUrls": [
+            "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai"
+          ]
+        },
+        "sourceUrls": [
+          "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
+          "https://www.aol.com/articles/business-secretary-warns-against-laws-111446000.html"
+        ]
+      },
+      {
+        "candidateId": "carry-etsy",
+        "title": "Etsy 部分卖家因新版 AI 内容条款关店或暂停经营",
+        "summary": "《卫报》采访了实际采取行动的商家。新版条款计划 12 月 16 日生效，涵盖平台及合作方将卖家内容用于开发、训练和测试 AI 等用途。个人信息的处理另见隐私政策。",
+        "category": "governance",
+        "releaseStatus": "reported",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-06T08:00:50.000Z",
+          "basis": "The publisher exposes explicit-offset article:published_time metadata.",
+          "sourceUrls": [
+            "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy"
+          ]
+        },
+        "sourceUrls": [
+          "https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy"
+        ]
+      },
+      {
+        "candidateId": "fund-tencent-openclaw",
+        "title": "腾讯成为 OpenClaw 基金会捐赠者",
+        "summary": "OpenClaw 在深圳 ClawCon 期间宣布腾讯加入捐赠者行列，金额未披露。腾讯此前已参与项目维护，并把安全扫描工具接入 ClawHub 的上传检查。",
+        "category": "agents",
+        "releaseStatus": "announced",
+        "eventEvidence": {
+          "precision": "interval",
+          "earliest": "2026-12-06T02:40:00Z",
+          "latest": "2026-12-06T02:40:59.999Z",
+          "basis": "RuntimeWire 显示 12 月 5 日 20:40 CT（当日标准时间 UTC−06:00），文章同时记录深圳 ClawCon 的宣布，时间记录该报道发布。",
+          "sourceUrls": [
+            "https://runtimewire.com/article/tencent-openclaw-foundation-donor-clawhub-security"
+          ]
+        },
+        "sourceUrls": [
+          "https://runtimewire.com/article/tencent-openclaw-foundation-donor-clawhub-security",
+          "https://openclaw.ai/blog/tencent-openclaw-foundation-partnership/"
+        ]
+      },
+      {
+        "candidateId": "fund-jiangmu-optical",
+        "title": "快意电梯拟以 4.68 亿元取得江木智能 60% 股权",
+        "summary": "标的公司向数据中心与算力网络供应高速光模块测试设备。交易包含增资和受让股权，仍需股东会审议。",
+        "category": "business",
+        "releaseStatus": "announced",
+        "eventEvidence": {
+          "precision": "interval",
+          "earliest": "2026-12-06T09:52:00Z",
+          "latest": "2026-12-06T09:52:59.999Z",
+          "basis": "每日经济新闻同期报道北京时间 12 月 6 日 17:52；记录公开披露报道，不是 12 月 4 日签约。",
+          "sourceUrls": [
+            "https://m.nbd.com.cn/articles/2026-12-06/4671148.html"
+          ]
+        },
+        "sourceUrls": [
+          "https://m.nbd.com.cn/articles/2026-12-06/4671148.html",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743859&stockid=002774"
+        ]
+      },
+      {
+        "candidateId": "carry-stord",
+        "title": "《福布斯》披露 Stord 在仓库记录员工作业动作",
+        "summary": "报道显示，Stord 已在一座亚特兰大仓库采集作业视频和动作数据，用于训练或模拟。公司未披露采集开始时间、人员规模或任何数据买方。",
+        "category": "governance",
+        "releaseStatus": "reported",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-06T06:30:00-05:00",
+          "basis": "Forbes visible 06:30am EST with matching explicit offset in structured data.",
+          "sourceUrls": [
+            "https://www.forbes.com/sites/simonemelvin/2026/12/06/inside-this-logistics-unicorns-plan-to-transform-into-an-ai-powerhouse/"
+          ]
+        },
+        "sourceUrls": [
+          "https://www.forbes.com/sites/simonemelvin/2026/12/06/inside-this-logistics-unicorns-plan-to-transform-into-an-ai-powerhouse/"
+        ]
+      },
+      {
+        "candidateId": "product-minimax-harness",
+        "title": "MiniMax 预告将开源智能体 Harness",
+        "summary": "伙伴日上，MiniMax 介绍了按需查找工具、复用输入前缀等降低开销的做法。现场报道未给出该 Harness 的公开代码或可复现的降本数值。",
+        "category": "agents",
+        "releaseStatus": "announced",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-06T07:18:47Z",
+          "basis": "采用独立媒体首轮已取到的报道发布时间，不把现场发言或代码开放臆定为该时刻。",
+          "sourceUrls": [
+            "https://www.nbd.com.cn/articles/2026-12-06/4671104.html"
+          ]
+        },
+        "sourceUrls": [
+          "https://www.nbd.com.cn/articles/2026-12-06/4671104.html",
+          "https://m.cls.cn/detail/2554170"
+        ]
+      },
+      {
+        "candidateId": "product-qwen-0295",
+        "title": "Qwen Code 0.29.5 改善托管会话的恢复",
+        "summary": "托管会话的控制面能在漏记接收回执时通过后续事件确认已经启动的任务。同期发布的桌面版说明还列出托管会话 Skills 接口。",
+        "category": "agents",
+        "releaseStatus": "released",
+        "eventEvidence": {
+          "precision": "interval",
+          "earliest": "2026-12-06T15:11:43Z",
+          "latest": "2026-12-06T15:40:03Z",
+          "basis": "同日 CLI 与 Desktop 两次正式发布的 GitHub published_at 区间。",
+          "sourceUrls": [
+            "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/v0.29.5",
+            "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/desktop-v0.29.5"
+          ]
+        },
+        "sourceUrls": [
+          "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/v0.29.5",
+          "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/desktop-v0.29.5"
+        ]
+      },
+      {
+        "candidateId": "rev-vercel-tui-030",
+        "title": "Vercel Labs 的实验性终端工具支持智能体操作更多控件",
+        "summary": "tui 0.3.0 增加面向代码智能体的示例和技能，开放树形列表、开关等控件的语义操作。快照可以遮盖标记为敏感的文字。",
+        "category": "agents",
+        "releaseStatus": "preview",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-07T01:50:57Z",
+          "sourceUrls": [
+            "https://api.github.com/repos/vercel-labs/tui/releases/tags/v0.3.0"
+          ],
+          "basis": "Public GitHub release API published_at for v0.3.0."
+        },
+        "sourceUrls": [
+          "https://api.github.com/repos/vercel-labs/tui/releases/tags/v0.3.0",
+          "https://github.com/vercel-labs/tui/releases/tag/v0.3.0"
+        ]
+      },
+      {
+        "candidateId": "research-minimax-code",
+        "title": "MiniMax Code 0.8.4 在会话里加入顾问选择器",
+        "summary": "npm 发布包的变更日志列出会话中的 /advisor 选择器、全局开关和输入前缀复用。",
+        "category": "agents",
+        "releaseStatus": "released",
+        "eventEvidence": {
+          "precision": "instant",
+          "value": "2026-12-06T04:09:46.166Z",
+          "basis": "Scoped npm packument time['0.8.4'].",
+          "sourceUrls": [
+            "https://registry.npmjs.org/@minimax-ai%2fcode"
+          ]
+        },
+        "sourceUrls": [
+          "https://registry.npmjs.org/@minimax-ai%2fcode",
+          "https://unpkg.com/@minimax-ai/code@0.8.4/CHANGELOG.md"
+        ]
+      }
+    ],
+    "pending": [
+      {
+        "candidateId": "own-cursor-multiplayer",
+        "title": "Cursor 更新云端智能体的团队协作方式",
+        "summary": "更新说明显示，团队成员可在共享渠道中接手引导正在运行的云端智能体。共享环境默认使用团队服务账号，实际操作仍按参与者的授权执行。",
+        "category": "agents",
+        "releaseStatus": "released",
+        "eventEvidence": {
+          "precision": "date",
+          "value": "2026-12-07",
+          "basis": "Publisher calendar date, with no reliable publication hour.",
+          "sourceUrls": [
+            "https://cursor.com/changelog/multiplayer-slack"
+          ]
+        },
+        "sourceUrls": [
+          "https://cursor.com/changelog/multiplayer-slack"
+        ],
+        "uncertainty": "官网变更日志仅标 12 月 7 日，截点后已可读。第三方页面的北京时间 08:00 与日历字段的 UTC 零点相同，无法独立确认上线时刻。需核对官方发布记录或带时区的宣布。"
+      },
+      {
+        "candidateId": "carry-higgs-arena",
+        "title": "Higgsfield 发布视频生成模型盲评榜",
+        "summary": "Higgsfield Arena 让评审在看不到模型名称的情况下比较同一提示词生成的视频，并按画面质量、指令遵循等项目汇总结果。采用的是该平台自己的评审组与题库。",
+        "category": "products",
+        "releaseStatus": "released",
+        "eventEvidence": {
+          "precision": "date",
+          "value": "2026-12-05",
+          "basis": "Source exposes a civil date without an established publication timezone or clock.",
+          "sourceUrls": [
+            "https://higgsfield.ai/creator-hub/changelog"
+          ]
+        },
+        "sourceUrls": [
+          "https://higgsfield.ai/creator-hub/changelog",
+          "https://higgsfield.ai/arena/methodology"
+        ],
+        "uncertainty": "官方更新日志只写 12 月 5 日，未标时区或首发时刻。次日转述可确认榜单已公开，无法把首次公开时间缩到本期。后续需核对官方帖或带时区的发布记录。"
+      }
+    ],
+    "evidenceRun": "docs/daily/runs/2026-12-07.json"
+  }
+}
+---
+
+import Section from '@/components/article/Section.astro';
+import SectionHead from '@/components/article/SectionHead.astro';
+import Prose from '@/components/article/Prose.astro';
+
+<Section id="frontier-lab" canvas>
+  <SectionHead index="03" kicker="研究评测" title="让智能体跑完一轮模型研发，再验收产物" />
+
+  <Prose tile>
+
+模型会写训练代码，离交付一个可用的模型还有几步。Meta 研究团队公开的 Mini-Frontier-Lab 把这段距离变成了可复做的实验。项目给出 29 项训练和服务任务，也另设一条五阶段流程，从随机初始化的权重练到能聊天的助手。项目里出现的 763B 指其中一道服务部署题所用的模型规模。 [项目说明](https://github.com/facebookresearch/Mini-Frontier-Lab) · [技术报告](https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf)
+
+参测智能体在给定的环境和资源里编写、运行代码，交付的结果由任务标准验收。论文表 2 按达到 Frontier 标准的运行次数计算通过率。8 个受测模型各跑了 58 次，其中 Claude Fable 5.2 有 2 次达到该标准，通过率最高。这 58 次覆盖 29 道题，每题两次。 [技术报告表 2](https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf)
+
+  </Prose>
+
+  <figure className="m-0 rounded-card bg-white px-4 py-5 sm:px-7">
+    <svg aria-labelledby="frontier-runs-title frontier-runs-desc" role="img" viewBox="0 0 280 106" className="mx-auto block w-full max-w-[416px]">
+      <title id="frontier-runs-title">通过率最高的模型达到 Frontier 标准的次数</title>
+      <desc id="frontier-runs-desc">论文表 2 中，Claude Fable 5.2 在 58 次运行中有 2 次达到 Frontier 标准，通过率为 3.4%。横条右端代表 58 次运行。</desc>
+      <text x="8" y="22" fill="var(--color-ink)" font-size="16">Claude Fable 5.2</text>
+      <text x="272" y="22" text-anchor="end" fill="var(--color-ink)" font-size="16">2 / 58</text>
+      <rect x="8" y="40" width="264" height="14" rx="7" fill="var(--color-paper)" />
+      <rect x="8" y="40" width="9.10" height="14" rx="4" fill="var(--color-ink-2)" />
+      <path d="M8 71h264" stroke="var(--color-line)" />
+      <text x="8" y="95" fill="var(--color-ink-2)" font-size="15">0</text>
+      <text x="272" y="95" text-anchor="end" fill="var(--color-ink-2)" font-size="15">58 次运行</text>
+    </svg>
+    <figcaption className="mx-auto mt-2 max-w-[416px] text-center text-sm text-ink-2">8 个模型共 464 次运行。图中只画出达到 Frontier 标准比例最高的模型，分数适用于报告指定的智能体配置和任务。 <a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf" className="inline-block whitespace-nowrap text-blue">论文表 2</a></figcaption>
+  </figure>
+
+  <Prose tile>
+
+公开任务给复测留下了一个起点。比较后来结果时要看任务是否仍隔离、运行预算是否相当，以及智能体能否看到题目和参考实现。一次跑通也只覆盖该题规定的交付条件。 [实验设置](https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf)
+
+  </Prose>
+</Section>
+
+<Section id="compute-and-credit" canvas>
+  <SectionHead index="04" kicker="算力交易" title="交付、点亮与开始生产之间还有距离" />
+
+  <Prose tile>
+
+摩尔线程披露，一家终端客户通过渠道采购、用于建设同一集群的 2 万张 MTT S5000 已全部交付。据公司转述，客户已完成上架和点亮，计划用于大模型训练并支持推理。两万是这批订单的卡数。披露没有给出长时间训练的利用率、集群通信表现或实际产出，因而还不能据此估算训练周期。 [每日经济新闻报道](https://m.nbd.com.cn/articles/2026-12-06/4671159.html) · [摩尔线程公告](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743878&stockid=688795)
+
+《每日电讯报》报道的是另一个环节。Nscale 的证券申报文件证实，冰岛项目在 7 月已有一项最多承诺 3.319 亿美元的 GPU 资产融资。承诺额指贷款方同意提供的上限。SEC 披露的协议约定，受出口管制影响时要补办许可等手续。无法补救时须终止客户协议，并在 60 天内签下贷款代理方认可的替代客户。持续违约时，代理方可以要求提前偿付。公开协议隐去了客户名称。《每日电讯报》所说的字节跳动关联和部分还款仍来自该报道，尚无公开资料显示贷款已被宣布提前到期。 [《每日电讯报》经 AOL 刊载](https://www.aol.com/articles/trump-crackdown-chinese-ai-puts-070000000.html) · [Nscale 的 SEC 申报文件](https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm) · [借款协议第 22.30 与 23.21 条](https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-ex10_22.htm)
+
+快意电梯拟以 4.68 亿元人民币增资并收购江木智能部分股权，交易完成后将持有 60%。江木智能给高速光模块及共封装、近封装光学产品做测试设备，这些器件关系到数据中心能否在设备之间高速送出数据。交易仍需股东会审议。 [每日经济新闻](https://m.nbd.com.cn/articles/2026-12-06/4671148.html) · [交易公告](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12743859&stockid=002774)
+
+  </Prose>
+</Section>
+
+<Section id="policy-and-data" canvas>
+  <SectionHead index="05" kicker="数据治理" title="训练数据哪里来，接入方需要核对什么" />
+
+  <Prose tile>
+
+公安部网络安全保卫局通报，受检企业里超过六成在训练数据来源、标注或使用环节发现安全问题。公开报道给出的是检查样本的比例，企业总数及抽样方式尚不清楚。通报还谈到，面向公众提供服务的应用即使调用已备案的基础模型，应用一侧仍有自身的安全责任。工程上需要能追溯数据从哪里来、经过哪些处理、最终用在哪类服务。 [IT之家通报转述](https://www.ithome.com/1/037/692.htm) · [财联社刊载的指导意见](https://cj.sina.com.cn/articles/view/2868676035/aafc85c3020020c59)
+
+上一期记录了 OpenAI 与 Anthropic 提前迁移自家系统的联合声明。路透社本期补充了监管侧的新信息。据其知情人士，美国国家安全局考虑要求从事敏感研究的人员持有安全许可，并先行审阅重大研究发现。消息人士还称，谷歌已按该机构要求暂停这类研究。方案的适用范围、执行方式及是否会成为正式要求仍不明确。Axios 另报道称，美国政府曾要求相关公司暂停这一方向的工作，但未能确认所有公司都已照办。 [路透社经 Hindustan Times 刊载](https://www.hindustantimes.com/world-news/us-news/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-101796586858329.html) · [Axios 独立报道](https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models)
+
+英国商务大臣 Jonathan Reynolds 在 BBC 采访中说，由英国单方面对前沿模型采取立法行动可能影响英国获得这些技术。他倾向于通过国际合作处理风险。这是一次公开表态，报道未涉及法案表决或撤回。 [《卫报》采访报道](https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai)
+
+《福布斯》披露，物流公司 Stord 已在亚特兰大一座仓库收集员工作业的视频与动作数据，供模拟及训练使用。从仓库现场拍到的画面与动作能让训练接触到真实工序，报道未披露采集规模、合同安排或已有买家。 [《福布斯》实地报道](https://www.forbes.com/sites/simonemelvin/2026/12/06/inside-this-logistics-unicorns-plan-to-transform-into-an-ai-powerhouse/)
+
+Etsy 的新版服务条款计划于 12 月 16 日生效，内容许可涵盖 Etsy 及其合作方开发、训练和测试 AI 的用途，个人信息的处理及相关权利另见其隐私政策。《卫报》采访了几位关店或暂停经营的卖家。本期的新信息是卖家对条款的反应。 [《卫报》卖家采访](https://www.theguardian.com/money/2026/dec/06/stab-in-the-back-sellers-close-shops-on-etsy-in-key-christmas-period-over-new-ai-policy) · [Etsy 服务条款](https://www.etsy.com/legal/terms-of-use)
+
+  </Prose>
+</Section>
+
+<Section id="agent-sessions" canvas>
+  <SectionHead index="06" kicker="智能体工具" title="断线后接回任务，工具多了再按需查找" />
+
+  <Prose tile>
+
+Qwen Code 0.29.5 的命令行版本处理了一个容易让用户误以为任务没启动的情况。托管 Harness 已接收执行请求后，控制面仍可能因响应迟到而漏记 HTTP 202 回执。Harness 随后推送符合条件的普通事件时，控制面可以补记接纳状态，使已经开始的那轮任务继续进行。同期桌面版的发布说明还列出托管会话的 Skills 接口。两套发布包各有说明，适用范围以对应版本为准。 [CLI 版本](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5) · [桌面版](https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5)
+
+MiniMax 在伙伴日预告将开放 Harness，也就是负责给模型挂工具、传递上下文和执行回合的外层程序。会上提到按需查找工具和复用输入前缀等降低开销的做法。大量工具说明若每轮都送入模型，会占用输入上下文；用到时再查，能缩短每次请求。这是工程原理，报道未给出该 Harness 的公开代码或可复现的节省比例。已上架的 MiniMax Code 0.8.4 是另一项更新，变更日志记载会话中的 `/advisor` 选择器和全局开关。 [财联社伙伴日报道](https://m.cls.cn/detail/2554170) · [0.8.4 变更日志](https://unpkg.com/@minimax-ai/code@0.8.4/CHANGELOG.md)
+
+腾讯加入 OpenClaw 基金会捐赠者行列，未披露捐赠金额。OpenClaw 称，腾讯此前已投入全职维护者，其安全扫描工具也已接入 ClawScan，检查上传到 ClawHub 的技能和插件。扫描覆盖的是上传环节。 [OpenClaw 公告](https://openclaw.ai/blog/tencent-openclaw-foundation-partnership/)
+
+Vercel Labs 的实验性终端界面工具 `tui` 在 0.3.0 增加了供代码智能体使用的组件文档与技能，智能体可以操作树形列表、开关等控件。工具在生成快照时会遮盖标记为敏感的文字。把快照交给智能体之前，开发者仍需为敏感内容配置正确的标记。 [Vercel Labs 版本说明](https://github.com/vercel-labs/tui/releases/tag/v0.3.0)
+
+  </Prose>
+</Section>
+
+<Section id="app-distribution" canvas>
+  <SectionHead index="07" kicker="产品分发" title="应用生成之后，谁负责托管和迁移" />
+
+  <Prose tile>
+
+Anything 已停止新注册，并为现有项目设了三道期限。12 月 11 日停用编辑器，已发布的站点仍能访问。2027 年 1 月 4 日停止托管，项目届时仍能导出。到了 3 月 4 日，未迁移或导出的项目数据会被删除。应用依赖自己的数据库、域名和第三方服务时，导出代码只能完成迁移的一部分。 [Anything 关停说明](https://www.anything.com/docs/closure) · [TechCrunch 报道](https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/)
+
+The Verge 转述彭博社记者 Mark Gurman 的报道，称苹果讨论过为第三方智能体提供专门的分发方式。讨论本身还没有形成公开的产品方案、上线日程或审核规则。 [The Verge 报道](https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store)
+
+  </Prose>
+</Section>
+
+<Section id="outlook" canvas>
+  <SectionHead index="08" kicker="趋势点评" title="衡量智能体，要从结果追到交付条件" />
+
+  <Prose tile>
+
+全流程测试和托管产品的退出，指向两种容易在演示里看不到的成本。一个任务要有验收标准，才能看清智能体做到哪一步；由平台生成的应用还要能把数据和运行依赖带走。评估这类工具，除了看第一次能否跑起来，也可以试一次断线、重启或迁出。
+
+本期通过多语言媒体、官方公告、论文和独立项目寻找更新。部分新闻原文、社交帖子及其发布时间无法直接核验，转载有共同出处时只按一条来源链处理。JEV、Laya 与 OSC 的指代仍待确认。
+
+  </Prose>
+</Section>
