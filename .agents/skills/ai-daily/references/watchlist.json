@@ -1,6 +1,6 @@
 {
   "policy": "Optional, evolving discovery seeds. No company allowlist, mandatory count or proof of leadership. Revisit identity, sources and relevance; record per-run access in the run ledger, not here.",
-  "asOf": "2026-10-23",
+  "asOf": "2026-12-19",
   "discoveryRoutes": [
     {
       "name": "Independent and emerging product discovery",
@@ -134,6 +134,15 @@
         "https://www.linkedin.com/company/enact-intelligence"
       ],
       "reason": "Emerging force-and-touch robotics team. Official public social announcements are readable but relative ages do not prove an absolute launch or closing instant; financing is not independent technical validation."
+    },
+    {
+      "name": "Noetra / FRONTia",
+      "identity": "verified_source",
+      "sources": [
+        "https://www.noetra.co.jp/news/press/20261218_01/",
+        "https://www.nedo.go.jp/news/press/AA5_101993.html"
+      ],
+      "reason": "Japanese foundation-model and physical-AI program. Follow actual checkpoint and application access separately from planned multimodal work and vendor benchmark comparisons."
     }
   ]
 }
