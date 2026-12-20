@@ -1,6 +1,6 @@
 {
   "policy": "Optional, evolving discovery seeds. No company allowlist, mandatory count or proof of leadership. Revisit identity, sources and relevance; record per-run access in the run ledger, not here.",
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-20",
   "discoveryRoutes": [
     {
       "name": "Independent and emerging product discovery",
@@ -143,6 +143,33 @@
         "https://www.nedo.go.jp/news/press/AA5_101993.html"
       ],
       "reason": "Japanese foundation-model and physical-AI program. Follow actual checkpoint and application access separately from planned multimodal work and vendor benchmark comparisons."
+    },
+    {
+      "name": "Prime Intellect",
+      "identity": "verified_source",
+      "sources": [
+        "https://www.primeintellect.ai/blog/intellect-4",
+        "https://huggingface.co/api/models/PrimeIntellect/INTELLECT-4/commits/main"
+      ],
+      "reason": "Independent open-weight model and agent-runtime work. Separate immutable repository changes from initial availability and track evaluation harnesses by name and version."
+    },
+    {
+      "name": "Beijing Humanoid",
+      "identity": "verified_source",
+      "sources": [
+        "https://www.x-humanoid.com/news",
+        "https://www.x-humanoid.com/ecology-conference"
+      ],
+      "reason": "Physical-AI models and robot platforms. Follow model checkpoints, deployment evidence and resource commitments separately from conference demonstrations."
+    },
+    {
+      "name": "Andon Labs",
+      "identity": "verified_source",
+      "sources": [
+        "https://andonlabs.com/publications",
+        "https://andonlabs.com/evals/vending-bench-3"
+      ],
+      "reason": "Long-horizon agent evaluation. Verify release precision, task design and simulation limits independently of benchmark recaps."
     }
   ]
 }
