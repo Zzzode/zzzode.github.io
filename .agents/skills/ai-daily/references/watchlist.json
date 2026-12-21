@@ -1,6 +1,6 @@
 {
   "policy": "Optional, evolving discovery seeds. No company allowlist, mandatory count or proof of leadership. Revisit identity, sources and relevance; record per-run access in the run ledger, not here.",
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "discoveryRoutes": [
     {
       "name": "Independent and emerging product discovery",
@@ -170,6 +170,31 @@
         "https://andonlabs.com/evals/vending-bench-3"
       ],
       "reason": "Long-horizon agent evaluation. Verify release precision, task design and simulation limits independently of benchmark recaps."
+    },
+    {
+      "name": "Nous Research / Hermes Agent",
+      "identity": "verified_source",
+      "sources": [
+        "https://github.com/NousResearch/hermes-agent/releases",
+        "https://api.github.com/repos/NousResearch/hermes-agent/releases"
+      ],
+      "reason": "Track meaningful changes in agent cooperation, scheduling and deployment. Separate stable and canary channels, and check release-time CI disclosures."
+    },
+    {
+      "name": "Xibe",
+      "identity": "verified_source",
+      "sources": [
+        "https://github.com/xibe-ai/xibe/releases"
+      ],
+      "reason": "Independent agent runtime with observable cost-routing changes. Distinguish release examples and modeled costs from independently measured savings."
+    },
+    {
+      "name": "Bob",
+      "identity": "verified_source",
+      "sources": [
+        "https://github.com/Bndrwe/bob/releases"
+      ],
+      "reason": "Independent scriptable 3D generation and rendering for agents. Track asset and interchange changes; avoid turning maker benchmarks into generalized performance."
     }
   ]
 }
