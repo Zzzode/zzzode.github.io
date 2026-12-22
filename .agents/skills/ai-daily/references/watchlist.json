@@ -1,6 +1,6 @@
 {
   "policy": "Optional, evolving discovery seeds. No company allowlist, mandatory count or proof of leadership. Revisit identity, sources and relevance; record per-run access in the run ledger, not here.",
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "discoveryRoutes": [
     {
       "name": "Independent and emerging product discovery",
@@ -195,6 +195,33 @@
         "https://github.com/Bndrwe/bob/releases"
       ],
       "reason": "Independent scriptable 3D generation and rendering for agents. Track asset and interchange changes; avoid turning maker benchmarks into generalized performance."
+    },
+    {
+      "name": "Earendil / Pi",
+      "identity": "verified_source",
+      "sources": [
+        "https://earendil.com/posts/announcing-roam-and-seed/",
+        "https://pi.dev/roam"
+      ],
+      "reason": "User-operated and shared agent infrastructure. Track public alpha changes separately from optional hosted services and financing."
+    },
+    {
+      "name": "Third Intelligence",
+      "identity": "verified_source",
+      "sources": [
+        "https://prtimes.com/main/html/rd/p/000000011.000163535.html",
+        "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+      ],
+      "reason": "Small Japanese team publishing model research artifacts. Follow checkpoint revisions, licensing and external evaluations separately."
+    },
+    {
+      "name": "Modal-Bench",
+      "identity": "verified_source",
+      "sources": [
+        "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+        "https://github.com/modal-projects/modal-bench"
+      ],
+      "reason": "Evaluation of agents on running cloud workloads. Track available verifiers and task revisions; do not generalize platform-specific scores."
     }
   ]
 }
