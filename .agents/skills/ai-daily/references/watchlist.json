@@ -1,6 +1,6 @@
 {
   "policy": "Optional, evolving discovery seeds. No company allowlist, mandatory count or proof of leadership. Revisit identity, sources and relevance; record per-run access in the run ledger, not here.",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "discoveryRoutes": [
     {
       "name": "Independent and emerging product discovery",
@@ -22,6 +22,24 @@
     }
   ],
   "entities": [
+    {
+      "name": "Zyphra",
+      "identity": "verified_source",
+      "sources": [
+        "https://www.zyphra.com/our-work/zonos3-small",
+        "https://huggingface.co/Zyphra/ZONOS3-Small"
+      ],
+      "reason": "Open audio-language models and runtimes. Distinguish activated parameters from resident weights and check hardware requirements for each precision."
+    },
+    {
+      "name": "METR",
+      "identity": "verified_source",
+      "sources": [
+        "https://metr.org/feed.xml",
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      ],
+      "reason": "Independent evaluations of agent monitoring. Keep observation periods, assessed environments and actual incidents distinct from potential failures."
+    },
     {
       "name": "Recursive",
       "identity": "verified_source",
