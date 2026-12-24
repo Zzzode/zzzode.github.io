@@ -1,6 +1,6 @@
 {
   "policy": "Optional, evolving discovery seeds. No company allowlist, mandatory count or proof of leadership. Revisit identity, sources and relevance; record per-run access in the run ledger, not here.",
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "discoveryRoutes": [
     {
       "name": "Independent and emerging product discovery",
@@ -22,6 +22,24 @@
     }
   ],
   "entities": [
+    {
+      "name": "Inferrax",
+      "identity": "verified_source",
+      "sources": [
+        "https://github.com/erfanzar/inferrax/releases/tag/v0.1.0",
+        "https://github.com/erfanzar/inferrax/blob/v0.1.0/BENCHMARKS.md"
+      ],
+      "reason": "Independent Apple Silicon inference runtime. Check device, prompt length, memory residency and first-token delay separately from warm decoding throughput."
+    },
+    {
+      "name": "Formal Math Library",
+      "identity": "verified_source",
+      "sources": [
+        "https://github.com/formal-math-library/quantum-topology/tree/4934c65",
+        "https://www.anthropic.com/research/tools-for-a-golden-library"
+      ],
+      "reason": "Track AI-assisted Lean formalization, revisions and audit records. Distinguish proof checking from fidelity to the intended mathematical statement."
+    },
     {
       "name": "Zyphra",
       "identity": "verified_source",
