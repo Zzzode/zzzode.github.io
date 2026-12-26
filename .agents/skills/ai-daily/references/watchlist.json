@@ -1,6 +1,6 @@
 {
   "policy": "Optional, evolving discovery seeds. No company allowlist, mandatory count or proof of leadership. Revisit identity, sources and relevance; record per-run access in the run ledger, not here.",
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-26",
   "discoveryRoutes": [
     {
       "name": "Independent and emerging product discovery",
@@ -22,6 +22,24 @@
     }
   ],
   "entities": [
+    {
+      "name": "Loyal AI",
+      "identity": "verified_source",
+      "sources": [
+        "https://loyal.ai/puli1.5",
+        "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B"
+      ],
+      "reason": "Track packed local model releases. Separate download size from runtime memory, and verify format-specific availability and integration restrictions."
+    },
+    {
+      "name": "NII / LLM-jp",
+      "identity": "verified_source",
+      "sources": [
+        "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
+        "https://www.nii.ac.jp/news/upload/nii_newsrelease_20261225-2.pdf"
+      ],
+      "reason": "Japanese speech and reasoning research. Distinguish technical announcements from earlier checkpoint uploads and audio frame duration from response latency."
+    },
     {
       "name": "Inferrax",
       "identity": "verified_source",
