@@ -1,6 +1,6 @@
 {
   "policy": "Optional, evolving discovery seeds. No company allowlist, mandatory count or proof of leadership. Revisit identity, sources and relevance; record per-run access in the run ledger, not here.",
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "discoveryRoutes": [
     {
       "name": "Independent and emerging product discovery",
@@ -22,6 +22,24 @@
     }
   ],
   "entities": [
+    {
+      "name": "fengye404 / FlashCUA",
+      "identity": "verified_source",
+      "sources": ["https://huggingface.co/fengye404/FlashCUA-Qwen3.5-4B"],
+      "reason": "Track local computer-use models. Separate single-click accuracy, workflow completion and milestones in a live query. Check authorship for similarly named projects."
+    },
+    {
+      "name": "Ravenscar AI / WholeChip",
+      "identity": "verified_source",
+      "sources": ["https://github.com/RavenscarAI/WholeChip"],
+      "reason": "Check training logs for Apple hardware. Distinguish numeric precision, batch configuration, steady throughput and total elapsed time."
+    },
+    {
+      "name": "ARGUS Guard",
+      "identity": "verified_source",
+      "sources": ["https://huggingface.co/jalendarreddy/argus-guard-4b"],
+      "reason": "Follow local guard models and published evaluation sets. Keep missed requests and false alarms separate at the reported threshold."
+    },
     {
       "name": "Loyal AI",
       "identity": "verified_source",
